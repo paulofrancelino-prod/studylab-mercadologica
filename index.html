@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>StudyLab — Administração Mercadológica (UFC)</title>
+  <style>
+    :root {
+      --bg-primary: #f4f6fb;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #eef1f8;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --nav-height: 68px;
+      --sidebar-width: 260px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1f2937;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --border-color: #374151;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-height) + 20px);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 32px;
+        padding-left: var(--sidebar-width);
+      }
+    }
+
+    /* Navigation - Mobile Bottom Bar */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+      padding: 4px 6px;
+    }
+
+    .mobile-nav button {
+      flex: 1;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .mobile-nav button.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Navigation - Desktop Sidebar */
+    .desktop-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-nav {
+        display: none;
+      }
+      .desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-width);
+        background: var(--bg-secondary);
+        border-right: 1px solid var(--border-color);
+        padding: 24px 16px;
+        z-index: 100;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .sidebar-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .sidebar-menu button {
+      min-height: 46px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.15s;
+    }
+
+    .sidebar-menu button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Top Header (Mobile + Actions) */
+    .topbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .topbar-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .topbar-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* KPI Box */
+    .kpi-box {
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, background 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-tertiary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+    }
+
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+
+    /* Question Solving UI */
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.45;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .option-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-tertiary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--bg-tertiary);
+      border-left: 4px solid var(--accent);
+    }
+
+    .alt-exp-item {
+      padding: 8px 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      font-size: 0.86rem;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Form Controls */
+    select, input, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    /* Tabs */
+    .pill-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill-tab {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Flashcard */
+    .flashcard {
+      min-height: 210px;
+      padding: 24px 20px;
+      border-radius: 16px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    /* Simple Bar Chart */
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* Question Map Grid for Simulado */
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .q-map-btn {
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .q-map-btn.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .q-map-btn.flagged { border-color: var(--warning); box-shadow: inset 0 0 0 2px var(--warning); }
+    .q-map-btn.current { background: var(--accent); color: #fff; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); font-size: 0.86rem; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 14px; }
+    .mb-2 { margin-bottom: 8px; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop Sidebar -->
+  <aside class="desktop-sidebar">
+    <div class="brand">
+      <div class="brand-icon">SL</div>
+      <div class="brand-text">
+        <h1>StudyLab</h1>
+        <span>Adm. Mercadológica • UFC</span>
+      </div>
+    </div>
+    <nav class="sidebar-menu" id="desktopMenu">
+      <button data-view="inicio" class="active">🏠 Início</button>
+      <button data-view="estudar">📚 Estudar</button>
+      <button data-view="simulado">⏱️ Simulado</button>
+      <button data-view="revisao">🔁 Revisão & Flashcards</button>
+      <button data-view="desempenho">📊 Desempenho</button>
+      <button data-view="config">⚙️ Configurações & Backup</button>
+    </nav>
+  </aside>
+
+  <!-- Mobile Bottom Nav (5 items as specified) -->
+  <nav class="mobile-nav" id="mobileMenu">
+    <button data-view="inicio" class="active"><span>🏠</span><span>Início</span></button>
+    <button data-view="estudar"><span>📚</span><span>Estudar</span></button>
+    <button data-view="simulado"><span>⏱️</span><span>Simulado</span></button>
+    <button data-view="revisao"><span>🔁</span><span>Revisão</span></button>
+    <button data-view="desempenho"><span>📊</span><span>Desempenho</span></button>
+  </nav>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="headerTitle">StudyLab — Início</div>
+      <div class="topbar-sub">Engenharia de Produção • UFC • Prof. Alysson Amorim</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm" id="btnToggleTheme" title="Alternar Tema">🌓</button>
+      <button class="btn btn-sm" onclick="navigateTo('config')" title="Configurações e Backup">⚙️</button>
+    </div>
+  </header>
+
+  <main class="container" id="appContainer"></main>
+
+  <script>
+    // =========================================================================
+    // 1. BANCO DE DADOS ACADÊMICO (FIEL AOS TÓPICOS 05, 06 E 07 - UFC)
+    // =========================================================================
+    const DEFAULT_DB = {
+      meta: {
+        disciplina: "Administração Mercadológica",
+        curso: "Engenharia de Produção — UFC",
+        professor: "Prof. Alysson Amorim"
+      },
+      unidades: [
+        {
+          id: "U1",
+          titulo: "Unidade 1 — Desenvolvimento e gerenciamento de serviços",
+          topico: "Tópico 05",
+          assuntos: [
+            {
+              id: "1.1",
+              titulo: "1.1 Fundamentos de Gestão de Serviços",
+              paginas: "T05, p. 4–20",
+              resumo: "Serviços são atos ou desempenhos essencialmente intangíveis que não resultam na propriedade de nada, sendo experiências perecíveis onde o consumidor atua como coprodutor (Fitzsimmons & Fitzsimmons, 2014). Categorias de oferta: bens puramente tangíveis, bens tangíveis associados a serviços, híbridos, serviço principal associado a bens/serviços secundários e serviço puro. Os 5 níveis do produto (do centro para fora): Benefício central, Produto básico, Produto esperado, Produto ampliado e Produto potencial. O Pacote de Serviços reúne 5 componentes: Instalações de apoio, Bens facilitadores, Informações, Serviços explícitos e Serviços implícitos. As 4 características dos serviços são Intangibilidade, Inseparabilidade, Variabilidade e Perecibilidade. O mix de produtos analisa abrangência (linhas), extensão (total de itens), profundidade (opções por produto) e consistência.",
+              flashcards: [
+                { id: "FC-1.1-1", frente: "Para discussão (T05, p. 14): Como minimizar problemas decorrentes da perecibilidade dos serviços?", verso: "1) Aproveitar períodos de baixa demanda; 2) Serviços complementares na fila; 3) Sistemas de reserva; 4) Funcionários de meio período para picos; 5) Rotinas de eficiência no horário de pico; 6) Maior participação do cliente; 7) Serviços compartilhados; 8) Instalações visando expansão futura (T05, p. 15)." },
+                { id: "FC-1.1-2", frente: "Quais são os 5 componentes do Pacote de Serviços (T05, p. 9)?", verso: "1. Instalações de Apoio; 2. Bens Facilitadores; 3. Informações; 4. Serviços Explícitos; 5. Serviços Implícitos." }
+              ]
+            },
+            {
+              id: "1.2",
+              titulo: "1.2 Estratégia de Produto e Serviços",
+              paginas: "T05, p. 22–32",
+              resumo: "A visão estratégica aborda segmentação, conceito do serviço, estratégia operacional, sistema de prestação e análise de gaps entre desempenho externo (benchmarking) e desempenho interno (Gianesi & Corrêa, 1994). O ambiente competitivo apresenta poucas barreiras à entrada, mínimas economias de escala, flutuações erráticas das vendas e barreiras à saída. Estratégias genéricas: Foco nos custos (padronização, redução da interação, operação off-line), Foco na diferenciação (tornar tangível o intangível, redução do risco percebido, treinamento, poka-yoke) e Focalização no mercado (nichos). Produtos de luxo apoiam-se em qualidade, exclusividade, habilidade, herança, autenticidade e história.",
+              flashcards: [
+                { id: "FC-1.2-1", frente: "Para discussão (T05, p. 30): O que caracteriza um produto de luxo?", verso: "Qualidade e exclusividade como denominadores comuns, combinados a habilidade, herança, autenticidade e história para justificar preços elevados (T05, p. 31)." }
+              ]
+            },
+            {
+              id: "1.3",
+              titulo: "1.3 Desenvolvimento de Novos Serviços",
+              paginas: "T05, p. 35–40",
+              resumo: "Modelo de Mello et al. (2006) para atividades de palco e bastidores em 4 macroetapas: Etapa 4.1 Projeto da Concepção (análise estratégica, geração/seleção de ideias, definição do pacote de serviços e especificações); Etapa 4.2 Projeto do Processo (mapeamento, controle via padronização/roteiros/mecanismos à prova de falhas, entrega, recrutamento/treinamento/autonomia); Etapa 4.3 Projeto das Instalações (localização, evidências físicas, layout por produto/processo/posicional, estudo da capacidade produtiva); Etapa 4.4 Avaliação e Melhoria (verificação via protótipo/operação piloto/questionário e recuperação via fontes internas e externas como auditoria e FMEA).",
+              flashcards: [
+                { id: "FC-1.3-1", frente: "Desafio (T05, p. 40): Quais subetapas compõem a Etapa 4.4 (Avaliação e Melhoria) de Mello (2006)?", verso: "Verificação e validação (Protótipo, Operação piloto, Questionário de avaliação) + Recuperação e melhoria via Fontes Internas (Recuperação do Serviço, Pesquisas de Medição) e Fontes Externas (Auditoria Interna, FMEA)." }
+              ]
+            },
+            {
+              id: "1.4",
+              titulo: "1.4 Gerenciamento de Serviços e Qualidade",
+              paginas: "T05, p. 42–49",
+              resumo: "Triângulo de marketing de serviços: Marketing Externo (Empresa → Clientes), Marketing Interno (Empresa → Funcionários) e Marketing Interativo (Funcionários ↔ Clientes). Avaliações negativas ocorrem por informações imprecisas, funcionários desatenciosos/mal treinados e longo tempo de espera. Método SERVQUAL compara expectativa e percepção por meio de 5 determinantes: Confiabilidade, Capacidade de resposta, Segurança, Empatia e Itens tangíveis, mapeando 5 gaps no diagrama (T05, p. 45). Tecnologias: apps de entrega, marketplace, CRM, rastreamento, Dynamic Pricing, IA, RPA e pagamentos digitais. Pós-venda: preocupação com confiabilidade/defeitos, demora e despesas correntes.",
+              flashcards: [
+                { id: "FC-1.4-1", frente: "Quais são os 5 fatores determinantes da qualidade no método SERVQUAL (T05, p. 45)?", verso: "Confiabilidade, Capacidade de resposta, Segurança, Empatia e Itens tangíveis." }
+              ]
+            },
+            {
+              id: "1.5",
+              titulo: "1.5 Ciclo de Vida do Produto e Serviço",
+              paginas: "T05, p. 51–57",
+              resumo: "Quatro estágios após o desenvolvimento: (1) Introdução/Lançamento: poucos clientes, baixa lucratividade, alto investimento em marketing, preço de penetração e distribuição limitada; (2) Crescimento: demanda acelerada, aumento da concorrência, expansão da capacidade, padronização e maior rentabilidade; (3) Maturidade: mercado consolidado, crescimento reduzido, forte competição, fidelização, eficiência operacional e defesa de fatia de mercado; (4) Declínio: queda de demanda e lucro, obsolescência, fechamento de unidades ou reposicionamento/inovação.",
+              flashcards: [
+                { id: "FC-1.5-1", frente: "Compare Objetivo de Marketing e Distribuição nas 4 fases do Ciclo de Vida (T05, p. 52).", verso: "Lançamento: Ganhar visibilidade / Limitada. Crescimento: Diferenciar-se / Maior nº de pontos. Maturidade: Manter lealdade / Nº máximo de pontos. Declínio: Retirada / Redução dos pontos." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "U2",
+          titulo: "Unidade 2 — Estratégias de determinação de preços",
+          topico: "Tópico 06",
+          assuntos: [
+            {
+              id: "2.1",
+              titulo: "2.1 Fundamentos da Determinação de Preço",
+              paginas: "T06, p. 4–8",
+              resumo: "O preço assume diversas formas (aluguel, mensalidade, tarifa, pedágio, honorários, comissão, salário) e é tradicionalmente o principal determinante da escolha de compra. Na precificação digital, compradores fazem comparações instantâneas no PDV, definem o próprio preço e obtêm itens grátis, enquanto vendedores monitoram comportamento, oferecem preços especiais e ajustam preços conforme estoque e demanda. Erros comuns: basear preço apenas em custos e margens do setor, não revisar preços com frequência, ignorar o mix de marketing, ignorar o posicionamento e não adaptar preços por produto, segmento ou ocasião.",
+              flashcards: [
+                { id: "FC-2.1-1", frente: "Cite os 5 erros comuns na determinação de preços (T06, p. 8).", verso: "1) Basear preço apenas em custos/margens do setor; 2) Não revisar com frequência; 3) Ignorar o mix de marketing; 4) Ignorar o posicionamento; 5) Não adaptar para produtos, segmentos e ocasiões." }
+              ]
+            },
+            {
+              id: "2.2",
+              titulo: "2.2 Psicologia do Consumidor e Preço",
+              paginas: "T06, p. 10–13",
+              resumo: "Consumidores avaliam preços entre um limite mínimo (abaixo do qual suspeitam de baixa qualidade) e um limite máximo (excessivo). Os 3 pilares: Preços de referência (preço justo, padrão, último pago, limites mínimo/máximo, concorrente, futuro esperado, usual com desconto), Relação preço × qualidade e Preços psicológicos (números quebrados terminados em 9). Precificação do mix de produtos: linha de produtos, características opcionais, produtos complementares (produto principal barato e refis/lâminas caros), preço composto (taxa fixa + cobrança pelo uso), subprodutos e pacote de produtos.",
+              flashcards: [
+                { id: "FC-2.2-1", frente: "Quais são os 6 tipos de precificação do mix de produtos (T06, p. 13)?", verso: "1) Linha de produtos; 2) Características opcionais; 3) Produtos complementares; 4) Preço composto; 5) Subprodutos; 6) Pacote de produtos." }
+              ]
+            },
+            {
+              id: "2.3",
+              titulo: "2.3 Métodos de Determinação de Preços",
+              paginas: "T06, p. 15–26",
+              resumo: "Modelo dos 3 C's: Custos (Piso), Concorrentes (Ponto de Orientação) e Clientes/Valor Percebido (Teto). As 6 etapas: (1) Seleção do objetivo (sobrevivência, maximização do lucro atual, participação, desnatamento, liderança na qualidade); (2) Demanda (inelástica vs. elástica); (3) Custos (fixos, variáveis, total, médio e curva de experiência); (4) Concorrência; (5) Método: Markup [Custo unitário / (1 - retorno desejado)], Retorno-Alvo [Custo unitário + (retorno × capital)/unidades], Ponto de Equilíbrio [Custo fixo / (Preço - Custo variável)] e Valor Percebido (valor ideal, alto-baixo, mercado); (6) Preço final.",
+              flashcards: [
+                { id: "FC-2.3-1", frente: "Quais são os 5 objetivos possíveis na Etapa 1 de precificação (T06, p. 17)?", verso: "Sobrevivência, Maximização do lucro atual, Maximização da participação, Desnatamento do mercado e Liderança na qualidade do produto." }
+              ]
+            },
+            {
+              id: "2.4",
+              titulo: "2.4 Estratégias de Precificação",
+              paginas: "T06, p. 28–32",
+              resumo: "Quatro estratégias principais: (1) Freemium: versão básica gratuita e recursos avançados pagos visando conversão (Spotify, Canva, ChatGPT); (2) Precificação Participativa: consumidor participa da definição do preço informando quanto acha justo pagar (leilões e 'Melhor Oferta' no eBay); (3) Economia Compartilhada: compartilhamento de bens/recursos via plataformas digitais otimizando ativos e reduzindo custos (Uber, Airbnb, DogHero); (4) Estratégia de Locação: uso temporário mediante pagamento sem aquisição definitiva, gerando receita recorrente (Mottu, Movida).",
+              flashcards: [
+                { id: "FC-2.4-1", frente: "Cite os exemplos de cada estratégia de precificação do T06 (p. 29–32).", verso: "Freemium: Spotify, Canva, ChatGPT. Participativa: eBay (leilões e Melhor Oferta). Economia Compartilhada: Uber, Airbnb, DogHero. Locação: Mottu, Movida." }
+              ]
+            },
+            {
+              id: "2.5",
+              titulo: "2.5 Ajustes e Adequação de Preços",
+              paginas: "T06, p. 34–42",
+              resumo: "Preço Geográfico (permutas): escambo, acordo de remuneração, acordo de recompra e reciprocidade. Descontos e Concessões: pagamento em dia, quantidade, funcionais, sazonais e concessões (trade-in). Preço Promocional: preço isca, ocasião, financiamento a juros baixos e descontos psicológicos. Preço Discriminatório: 1º grau (por exigência individual), 2º grau (por volume) e 3º grau (por classes: segmento, versão, imagem, canal, localização, período). Redução de preços tem 4 armadilhas: baixa qualidade, frágil participação, escassez de recursos e guerra de preços. Aumento de preços (T06, p. 40): data de entrega, cláusulas de reajuste, desagrupamento (unbundling) e redução de descontos.",
+              flashcards: [
+                { id: "FC-2.5-1", frente: "Quais são as 4 armadilhas da redução de preços (T06, p. 39)?", verso: "1) Armadilha da baixa qualidade; 2) Armadilha da frágil participação de mercado; 3) Armadilha da escassez de recursos; 4) Armadilha da guerra de preço." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "U3",
+          titulo: "Unidade 3 — Comunicação do valor",
+          topico: "Tópico 07",
+          assuntos: [
+            {
+              id: "3.1",
+              titulo: "3.1 Branding e Brand Equity",
+              paginas: "T07, p. 4–13",
+              resumo: "Branding atribui identidade e valor a produtos e serviços, gerando fidelidade, previsibilidade da demanda e vantagem competitiva. Brand Equity baseado no cliente é o efeito que o conhecimento da marca exerce sobre a resposta do consumidor às ações de marketing (lealdade, reconhecimento, qualidade percebida, associações e ativos proprietários). Modelos: BAV (4 pilares: diferenciação potencial e relevância = Força da Marca; estima e conhecimento = Reputação da Marca), BrandZ (percepção do consumidor e potencial econômico) e Pirâmide de Ressonância da Marca (4 estágios: Identidade, Significado, Resposta e Relacionamentos). BrandDynamics avalia se a marca é significativa, diferente e relevante, refletindo poder, premium e potencial.",
+              flashcards: [
+                { id: "FC-3.1-1", frente: "Quais são os 3 pontos essenciais e os 3 resultados do modelo BrandDynamics (T07, p. 11)?", verso: "Pontos essenciais: Significativa, Diferente e Relevante. Resultados refletidos: Poder, Premium e Potencial." }
+              ]
+            },
+            {
+              id: "3.2",
+              titulo: "3.2 Valoração de Marca",
+              paginas: "T07, p. 15–22",
+              resumo: "Distinção essencial (T07, p. 15): Brand Equity (força na mente/comportamento do cliente), Valor da Marca (benefício econômico atribuível ao ativo) e Valoração de Marca (processo de estimar valor monetário com premissas explícitas). Método Relief from Royalty estima o valor pelos royalties economizados por ser proprietário da marca: Royalty Líquido = Receita Projetada × Taxa de Royalty × (1 - Imposto). Estudo de caso BelaSucos (data-base 31/12/2026, receita R$ 32 mi, royalty 4%, IR 34%, k = 14% a.a., g = 3% a.a.): VP 5 anos (R$ 3,745 mi) + VP Terminal (R$ 6,084 mi) = R$ 9,829 milhões (61,9% na perpetuidade).",
+              flashcards: [
+                { id: "FC-3.2-1", frente: "Para discussão (T07, p. 16): Quais são as 4 etapas do método Relief from Royalty?", verso: "1) Projetar a receita associada à marca; 2) Aplicar taxa de royalty comparável; 3) Deduzir os impostos incidentes; 4) Descontar os fluxos e o valor residual a uma taxa k compatível com o risco (T07, p. 17)." }
+              ]
+            },
+            {
+              id: "3.3",
+              titulo: "3.3 Função da Comunicação de Marketing",
+              paginas: "T07, p. 24–26",
+              resumo: "A comunicação informa, persuadi e lembra os consumidores, fortalecendo brand equity e vendas via reconhecimento, memorização, associação positiva e fidelização. Macromodelo: Emissor, Codificação, Mensagem, Mídia, Decodificação, Receptor, Resposta, Feedback e Ruído. Micromodelos (AIDA, Hierarquia de efeitos, Inovação-adoção, Comunicação) estruturam a evolução do consumidor pelos estágios Cognitivo (atenção, conscientização, conhecimento), Afetivo (interesse, desejo, simpatia, preferência, convicção) e Comportamental (ação, compra, experimentação, adoção).",
+              flashcards: [
+                { id: "FC-3.3-1", frente: "Quais são os 3 grandes estágios dos Micromodelos de comunicação (T07, p. 26)?", verso: "Cognitivo (atenção e conscientização), Afetivo (interesse, desejo, simpatia e preferência) e Comportamental (ação, compra e adoção)." }
+              ]
+            },
+            {
+              id: "3.4",
+              titulo: "3.4 Mix de Comunicação de Marketing",
+              paginas: "T07, p. 28–30",
+              resumo: "As 8 ferramentas do mix de comunicação: Propaganda, Promoção de vendas, Eventos e experiências, Relações públicas e publicidade, Marketing on-line e de mídias sociais, Mobile marketing, Marketing direto e interativo e Vendas pessoais. Gestão do mix em 8 etapas: identificação do público-alvo, determinação dos objetivos, elaboração da comunicação, seleção dos canais, estabelecimento do orçamento, decisão sobre o mix, mensuração dos resultados e gerenciamento da CIM. Hierarquia de efeitos: Conscientização → Conhecimento → Simpatia → Preferência → Convicção → Compra.",
+              flashcards: [
+                { id: "FC-3.4-1", frente: "Qual é a sequência da Hierarquia de Efeitos até a compra (T07, p. 30)?", verso: "Conscientização → Conhecimento → Simpatia → Preferência → Convicção → Compra." }
+              ]
+            },
+            {
+              id: "3.5",
+              titulo: "3.5 Comunicação Integrada de Marketing (CIM)",
+              paginas: "T07, p. 32–37",
+              resumo: "A CIM garante que todos os pontos de contato da marca sejam relevantes, claros e consistentes ao longo do tempo (visão 360 graus). Os 6 critérios do memorando de Marketing: Cobertura, Contribuição, Compartilhamento, Complementaridade (nota: o diagrama do slide p. 35 apresenta 'Complexidade', enquanto o texto define 'Complementaridade'), Versatilidade e Custo. CIM no ciclo de vida: Introdução (propaganda, vendas pessoais, promoção de vendas); Crescimento (boca a boca e marketing interativo); Maturidade (propaganda, eventos/experiências e vendas pessoais); Declínio (forte promoção de vendas).",
+              flashcards: [
+                { id: "FC-3.5-1", frente: "Quais ferramentas se destacam em cada fase do Ciclo de Vida na CIM (T07, p. 37)?", verso: "Introdução: propaganda, vendas pessoais e promoção de vendas. Crescimento: boca a boca e marketing interativo. Maturidade: propaganda, eventos/experiências e vendas pessoais. Declínio: forte promoção de vendas." }
+              ]
+            },
+            {
+              id: "3.6",
+              titulo: "3.6 Comunicações Digitais",
+              paginas: "T07, p. 39–46",
+              resumo: "Marketing online permite personalização, interação, mensuração e direcionamento, mas enfrenta bloqueio de anúncios, cliques falsos e riscos de ataques/perda de controle. Sites seguem os 7 Cs (contexto, conteúdo, comunidade, customização, comunicação, conexão e comércio). Mídias sociais: comunidades/fóruns, blogs e redes sociais. Pesquisas (p. 43): GWI/DataReportal 2024 (9h13/dia internet; 3h37 redes sociais), TIC Domicílios 2024 (73 mi compradores; 90% marketplaces) e IAB/IBOPE Digital AdSpend 2026 ano-base 2025 (R$ 42,7 bi: 55% redes sociais, 26% busca, 19% portais). Boca a boca inclui word of mouse e buzz marketing. Mobile marketing: texto até 50% da tela, chamada concisa, logo discreto e 1–2 cores vivas.",
+              flashcards: [
+                { id: "FC-3.6-1", frente: "Diferencie Marketing Viral (Word of Mouse) de Buzz Marketing (T07, p. 45).", verso: "Marketing viral (word of mouse) estimula o compartilhamento de conteúdos on-line. Buzz marketing busca gerar repercussão sobre marcas e produtos (via influenciadores, amostras, conteúdos úteis)." }
+              ]
+            }
+          ]
+        }
+      ],
+      questoes: [
+        {
+          id: "Q001", unidade: "U1", assunto: "1.1", subtopico: "Definições e natureza dos serviços",
+          enunciado: "De acordo com Fitzsimmons e Fitzsimmons (2014) no Tópico 05 (p. 5), um serviço é definido como uma experiência perecível e intangível desenvolvida para um consumidor que desempenha qual papel?",
+          alternativas: {
+            A: "Proprietário exclusivo das instalações físicas de suporte.",
+            B: "Coprodutor durante a execução da experiência de serviço.",
+            C: "Avaliador exclusivamente pré-compra via qualidades pesquisáveis.",
+            D: "Distribuidor intermediário de bens tangíveis facilitadores.",
+            E: "Auditor externo responsável pela padronização operacional."
+          },
+          correta: "B",
+          justificativa: "Conforme T05 (p. 5), Fitzsimmons e Fitzsimmons (2014) definem serviço como uma experiência perecível, intangível, desenvolvida para um consumidor que desempenha o papel de coprodutor.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Os serviços não resultam na propriedade de nada (T05, p. 6).",
+            C: "Incorreta. Serviços possuem alto nível de qualidades experimentáveis e credenciáveis, difíceis de avaliar antes da compra.",
+            D: "Incorreta. Bens facilitadores são insumos utilizados na prestação, não distribuídos pelo cliente.",
+            E: "Incorreta. Auditoria interna pertence ao modelo de Mello (2006), não ao papel do consumidor."
+          },
+          dificuldade: "fácil", tipo: "conceitual", referencia: "Tópico 05", pagina: "p. 5", tags: ["definição", "Fitzsimmons", "coprodutor"]
+        },
+        {
+          id: "Q002", unidade: "U1", assunto: "1.1", subtopico: "Natureza dos serviços e avaliação",
+          enunciado: "No espectro de dificuldade de avaliação entre bens e serviços (T05, p. 6), quais ofertas situam-se no grupo com 'alto nível de qualidades credenciáveis' (maior dificuldade de avaliação)?",
+          alternativas: {
+            A: "Roupas, joias, móveis e automóveis.",
+            B: "Refeições em restaurantes, férias e cortes de cabelo.",
+            C: "Assessoria jurídica, tratamento dentário de canal e consulta médica.",
+            D: "Casas, roupas e refeições em restaurantes.",
+            E: "Cortes de cabelo, joias e móveis."
+          },
+          correta: "C",
+          justificativa: "No diagrama da p. 6 do T05, o grupo de 'alto nível de qualidades credenciáveis' reúne: conserto de TVs, assessoria jurídica, tratamento dentário de canal, conserto de automóveis e consulta médica.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Pertencem ao grupo de alto nível de qualidades pesquisáveis.",
+            B: "Incorreta. Pertencem ao grupo de alto nível de qualidades experimentáveis.",
+            D: "Incorreta. Mistura bens pesquisáveis com serviço experimentável.",
+            E: "Incorreta. Mistura serviço experimentável com bens pesquisáveis."
+          },
+          dificuldade: "médio", tipo: "classificação", referencia: "Tópico 05", pagina: "p. 6", tags: ["qualidades credenciáveis", "avaliação"]
+        },
+        {
+          id: "Q003", unidade: "U1", assunto: "1.1", subtopico: "Cinco níveis do produto",
+          enunciado: "Na estrutura dos cinco níveis do produto (T05, p. 7), partindo do núcleo interno para a camada mais externa, qual é a ordem correta?",
+          alternativas: {
+            A: "Benefício central → Produto básico → Produto esperado → Produto ampliado → Produto potencial.",
+            B: "Produto básico → Benefício central → Produto esperado → Produto potencial → Produto ampliado.",
+            C: "Benefício central → Produto esperado → Produto básico → Produto ampliado → Produto potencial.",
+            D: "Produto esperado → Produto básico → Benefício central → Produto potencial → Produto ampliado.",
+            E: "Benefício central → Produto básico → Produto ampliado → Produto esperado → Produto potencial."
+          },
+          correta: "A",
+          justificativa: "Conforme o diagrama concêntrico do T05 (p. 7), do centro para a borda externa temos: Benefício central → Produto básico → Produto esperado → Produto ampliado → Produto potencial.",
+          explicacoes_incorretas: {
+            B: "Incorreta. O benefício central é o núcleo, antes do produto básico.",
+            C: "Incorreta. O produto básico antecede o produto esperado.",
+            D: "Incorreta. A hierarquia parte do benefício central.",
+            E: "Incorreta. O produto esperado antecede o produto ampliado."
+          },
+          dificuldade: "fácil", tipo: "conceitual", referencia: "Tópico 05", pagina: "p. 7", tags: ["cinco níveis do produto"]
+        },
+        {
+          id: "Q004", unidade: "U1", assunto: "1.1", subtopico: "Pacote de serviços",
+          enunciado: "Em um hospital, o prédio e as salas de cirurgia, os medicamentos e seringas utilizados, o prontuário eletrônico do paciente, a cirurgia realizada e a sensação de acolhimento e segurança correspondem, respectivamente, a:",
+          alternativas: {
+            A: "Bens facilitadores; Instalações de apoio; Serviços explícitos; Informações; Serviços implícitos.",
+            B: "Instalações de apoio; Bens facilitadores; Informações; Serviços explícitos; Serviços implícitos.",
+            C: "Instalações de apoio; Informações; Bens facilitadores; Serviços implícitos; Serviços explícitos.",
+            D: "Serviços explícitos; Bens facilitadores; Informações; Instalações de apoio; Serviços implícitos.",
+            E: "Bens facilitadores; Serviços explícitos; Informações; Instalações de apoio; Serviços implícitos."
+          },
+          correta: "B",
+          justificativa: "Conforme o Pacote de Serviços (T05, p. 9): 1) Instalações de apoio (prédio/salas); 2) Bens facilitadores (medicamentos/seringas); 3) Informações (prontuário); 4) Serviços explícitos (cirurgia); 5) Serviços implícitos (acolhimento e segurança).",
+          explicacoes_incorretas: {
+            A: "Incorreta. Inverte instalações de apoio com bens facilitadores e serviços explícitos com informações.",
+            C: "Incorreta. Inverte informações com bens facilitadores e serviços implícitos com explícitos.",
+            D: "Incorreta. Classifica instalações físicas como serviços explícitos.",
+            E: "Incorreta. Classifica instalações como bens facilitadores."
+          },
+          dificuldade: "médio", tipo: "estudo de caso", referencia: "Tópico 05", pagina: "p. 9", tags: ["pacote de serviços"]
+        },
+        {
+          id: "Q005", unidade: "U1", assunto: "1.1", subtopico: "Quatro características dos serviços",
+          enunciado: "Uma companhia aérea não consegue armazenar assentos vazios de um voo das 14h para vendê-los no voo lotado das 18h. Essa limitação operacional resulta diretamente de qual característica dos serviços?",
+          alternativas: {
+            A: "Intangibilidade.",
+            B: "Inseparabilidade.",
+            C: "Variabilidade.",
+            D: "Perecibilidade.",
+            E: "Abrangência de mix."
+          },
+          correta: "D",
+          justificativa: "Conforme T05 (p. 12), a Perecibilidade estabelece que serviços não podem ser estocados, gerando desafios quando a demanda oscila.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Intangibilidade refere-se à impossibilidade de ver ou tocar o serviço antes da compra.",
+            B: "Incorreta. Inseparabilidade refere-se à produção e consumo simultâneos.",
+            C: "Incorreta. Variabilidade refere-se à dependência de quem, onde e quando o serviço é prestado.",
+            E: "Incorreta. Abrangência refere-se ao número de linhas de um mix de produtos."
+          },
+          dificuldade: "fácil", tipo: "estudo de caso", referencia: "Tópico 05", pagina: "p. 12", tags: ["perecibilidade", "características dos serviços"]
+        },
+        {
+          id: "Q006", unidade: "U1", assunto: "1.1", subtopico: "Mix de produtos e Embalagem",
+          enunciado: "Sobre as dimensões do mix de produtos e os objetivos da embalagem (T05, p. 15, 18 e 20), assinale a afirmação correta.",
+          alternativas: {
+            A: "A abrangência do mix refere-se ao número total de itens, enquanto a extensão indica a quantidade de linhas.",
+            B: "A ampliação de linha ocorre apenas para o mercado abaixo (down-market), nunca para o mercado acima.",
+            C: "A profundidade do mix refere-se a quantas opções são oferecidas de cada produto na linha.",
+            D: "A embalagem serve exclusivamente para proteger o produto no transporte, não identificando a marca.",
+            E: "Itens 'peso morto' devem receber prioridade máxima de promoção para elevar o prestígio da linha."
+          },
+          correta: "C",
+          justificativa: "Conforme T05 (p. 15), a profundidade de um mix de produtos refere-se a quantas opções são oferecidas de cada produto na linha.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Inverte os conceitos: abrangência = quantidade de linhas; extensão = número total de itens.",
+            B: "Incorreta. A ampliação pode ocorrer para mercado abaixo (down-market), mercado acima (up-market) ou ambos (p. 18).",
+            D: "Incorreta. A embalagem também identifica a marca, transmite informações e orienta armazenagem/consumo (p. 20).",
+            E: "Incorreta. Itens 'peso morto' devem ter seus esforços de venda reduzidos (p. 19)."
+          },
+          dificuldade: "médio", tipo: "conceitual", referencia: "Tópico 05", pagina: "p. 15, 18–20", tags: ["mix de produtos", "profundidade", "embalagem"]
+        },
+        {
+          id: "Q007", unidade: "U1", assunto: "1.2", subtopico: "Visão estratégica e Ambiente competitivo",
+          enunciado: "No fluxograma de formulação da estratégia de operações de serviços (Gianesi e Corrêa, 1994, T05, p. 23), a etapa de 'Análise dos gaps' compara diretamente:",
+          alternativas: {
+            A: "Desempenho externo (Benchmarking) e Desempenho interno.",
+            B: "Segmentação e Posicionamento.",
+            C: "Barreiras à entrada e Economias de escala.",
+            D: "Liderança em custos e Enfoque em diferenciação.",
+            E: "Luxo supremo e Luxo acessível."
+          },
+          correta: "A",
+          justificativa: "Conforme o diagrama da p. 23 do T05, a 'Análise dos gaps' confronta o 'Desempenho externo (Benchmarking)' com o 'Desempenho interno'.",
+          explicacoes_incorretas: {
+            B: "Incorreta. Segmentação e posicionamento alimentam a determinação dos critérios competitivos priorizados.",
+            C: "Incorreta. Pertencem ao slide de ambiente competitivo (p. 24).",
+            D: "Incorreta. Pertencem à matriz de estratégias genéricas (p. 25).",
+            E: "Incorreta. Pertencem à pirâmide de luxo (p. 31)."
+          },
+          dificuldade: "médio", tipo: "interpretação", referencia: "Tópico 05", pagina: "p. 23", tags: ["visão estratégica", "análise dos gaps"]
+        },
+        {
+          id: "Q008", unidade: "U1", assunto: "1.2", subtopico: "Estratégias genéricas em serviços",
+          enunciado: "Uma empresa de serviços implementa dispositivos poka-yoke para controle de qualidade e entrega ao cliente uma lembrança material da compra para tornar tangível o intangível. Essas ações exemplificam qual estratégia competitiva (T05, p. 27)?",
+          alternativas: {
+            A: "Foco nos custos.",
+            B: "Foco na diferenciação.",
+            C: "Focalização em custos.",
+            D: "Operação de serviço off-line.",
+            E: "Padronização de serviço personalizado."
+          },
+          correta: "B",
+          justificativa: "No T05 (p. 27), tornar tangível o intangível, personalizar o produto padrão, reduzir risco percebido, valorizar treinamento e adotar poka-yoke são táticas de Foco na diferenciação.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Foco nos custos envolve padronização, redução de interação e operação off-line (p. 26).",
+            C: "Incorreta. Focalização refere-se ao atendimento especializado de nichos (p. 28).",
+            D: "Incorreta. Operação off-line é uma tática de Foco nos custos (p. 26).",
+            E: "Incorreta. Padronização de serviço personalizado é uma tática de Foco nos custos (p. 26)."
+          },
+          dificuldade: "fácil", tipo: "estudo de caso", referencia: "Tópico 05", pagina: "p. 27", tags: ["estratégias genéricas", "diferenciação", "poka-yoke"]
+        },
+        {
+          id: "Q009", unidade: "U1", assunto: "1.2", subtopico: "Estratégias relacionadas ao luxo",
+          enunciado: "Na Pirâmide das Marcas de Luxo (T05, p. 31), qual é a ordem correta dos cinco níveis, partindo da base (menor preço / massa) até o topo (maior preço / nicho)?",
+          alternativas: {
+            A: "Luxo Acessível → Contemporâneas → Clássicas → Legados → Luxo Supremo.",
+            B: "Luxo Supremo → Legados → Clássicas → Contemporâneas → Luxo Acessível.",
+            C: "Contemporâneas → Luxo Acessível → Clássicas → Legados → Luxo Supremo.",
+            D: "Luxo Acessível → Clássicas → Contemporâneas → Luxo Supremo → Legados.",
+            E: "Legados → Clássicas → Contemporâneas → Luxo Acessível → Luxo Supremo."
+          },
+          correta: "A",
+          justificativa: "Conforme T05 (p. 31), da base ao topo da pirâmide temos: Luxo Acessível → Contemporâneas → Clássicas → Legados → Luxo Supremo.",
+          explicacoes_incorretas: {
+            B: "Incorreta. Apresenta a ordem invertida (do topo para a base).",
+            C: "Incorreta. Inverte os dois primeiros degraus.",
+            D: "Incorreta. Troca a posição de Clássicas/Contemporâneas e de Legados/Luxo Supremo.",
+            E: "Incorreta. Mistura a hierarquia de preço e exclusividade."
+          },
+          dificuldade: "difícil", tipo: "classificação", referencia: "Tópico 05", pagina: "p. 31", tags: ["luxo", "pirâmide"]
+        },
+        {
+          id: "Q010", unidade: "U1", assunto: "1.3", subtopico: "Modelo de Mello (2006)",
+          enunciado: "No modelo de projeto e desenvolvimento de novos serviços de Mello et al. (2006) (T05, p. 35–39), em qual etapa ocorrem a 'Gestão das evidências físicas (exterior, interior e outros tangíveis)', o 'Projeto do espaço físico (layout)' e o 'Estudo da capacidade produtiva'?",
+          alternativas: {
+            A: "Etapa 4.1: Projeto da Concepção do Serviço.",
+            B: "Etapa 4.2: Projeto do Processo do Serviço.",
+            C: "Etapa 4.3: Projeto das Instalações do Serviço.",
+            D: "Etapa 4.4: Avaliação e Melhoria do Serviço.",
+            E: "Etapa 4.0: Análise de Benchmarking."
+          },
+          correta: "C",
+          justificativa: "Conforme T05 (p. 38), a Etapa 4.3 (Projeto das Instalações do Serviço) compreende: Seleção da localização, Gestão das evidências físicas, Projeto do espaço físico (layout: produto, processo, posicional) e Estudo da capacidade produtiva.",
+          explicacoes_incorretas: {
+            A: "Incorreta. A Etapa 4.1 trata de análise estratégica, ideias, pacote de serviços e especificações (p. 36).",
+            B: "Incorreta. A Etapa 4.2 trata de mapeamento, controle de processos e recrutamento/treinamento (p. 37).",
+            D: "Incorreta. A Etapa 4.4 trata de verificação/validação e recuperação/melhoria (p. 39).",
+            E: "Incorreta. Etapa inexistente no modelo."
+          },
+          dificuldade: "médio", tipo: "classificação", referencia: "Tópico 05", pagina: "p. 38", tags: ["Mello 2006", "Etapa 4.3", "instalações"]
+        },
+        {
+          id: "Q011", unidade: "U1", assunto: "1.3", subtopico: "Etapas 4.1 a 4.4 de Mello (2006)",
+          enunciado: "Na Etapa 4.4 (Avaliação e Melhoria do Serviço) do modelo expandido de Mello (2006) (T05, p. 39), quais ferramentas pertencem ao bloco 'Verificação e validação do projeto'?",
+          alternativas: {
+            A: "Protótipo, Operação piloto e Questionário de avaliação.",
+            B: "Padronização, Roteiros e Mecanismos à prova de falhas.",
+            C: "Auditoria Interna e FMEA.",
+            D: "Recuperação do Serviço e Pesquisas de Medição.",
+            E: "Análise estratégica e Definição das especificações."
+          },
+          correta: "A",
+          justificativa: "Conforme o diagrama da Etapa 4.4 (T05, p. 39), 'Verificação e validação do projeto' subdivide-se em: Protótipo, Operação piloto e Questionário de avaliação.",
+          explicacoes_incorretas: {
+            B: "Incorreta. Pertencem ao Controle dos processos na Etapa 4.2 (p. 37).",
+            C: "Incorreta. Pertencem às Fontes Externas de recuperação e melhoria na Etapa 4.4 (p. 39).",
+            D: "Incorreta. Pertencem às Fontes Internas de recuperação e melhoria na Etapa 4.4 (p. 39).",
+            E: "Incorreta. Pertencem à Etapa 4.1 (p. 36)."
+          },
+          dificuldade: "médio", tipo: "classificação", referencia: "Tópico 05", pagina: "p. 39", tags: ["Mello 2006", "Etapa 4.4", "protótipo"]
+        },
+        {
+          id: "Q012", unidade: "U1", assunto: "1.4", subtopico: "Marketing interno, externo e interativo",
+          enunciado: "No triângulo dos três tipos de marketing no setor de serviços (T05, p. 43), o treinamento e a capacitação que a empresa realiza junto aos seus próprios colaboradores para que entreguem um bom atendimento correspondem ao:",
+          alternativas: {
+            A: "Marketing externo.",
+            B: "Marketing interno.",
+            C: "Marketing interativo.",
+            D: "Marketing viral.",
+            E: "Marketing direto."
+          },
+          correta: "B",
+          justificativa: "No diagrama do T05 (p. 43), a relação entre Empresa e Funcionários denomina-se Marketing interno; entre Empresa e Clientes é Marketing externo; entre Funcionários e Clientes é Marketing interativo.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Liga a empresa aos clientes externos.",
+            C: "Incorreta. Ocorre no contato direto entre funcionários e clientes.",
+            D: "Incorreta. Conceito de comunicação digital (T07, p. 45).",
+            E: "Incorreta. Ferramenta do mix de comunicação (T07, p. 29)."
+          },
+          dificuldade: "fácil", tipo: "conceitual", referencia: "Tópico 05", pagina: "p. 43", tags: ["marketing interno", "triângulo de serviços"]
+        },
+        {
+          id: "Q013", unidade: "U1", assunto: "1.4", subtopico: "SERVQUAL e Gaps",
+          enunciado: "Com base no diagrama do Modelo SERVQUAL apresentado no Tópico 05 (p. 45), qual gap representa a diferença entre 'Entrega do serviço' e 'Comunicação externa aos clientes'?",
+          alternativas: {
+            A: "GAP 1.",
+            B: "GAP 2.",
+            C: "GAP 3.",
+            D: "GAP 4.",
+            E: "GAP 5."
+          },
+          correta: "D",
+          justificativa: "No diagrama do T05 (p. 45), a seta horizontal marcada como GAP 4 conecta exatamente 'Entrega do serviço' a 'Comunicação externa aos clientes'.",
+          explicacoes_incorretas: {
+            A: "Incorreta. No diagrama, GAP 1 liga 'Percepção gerencial das expectativas dos clientes' à 'Percepção do serviço'.",
+            B: "Incorreta. GAP 2 liga 'Percepção gerencial das expectativas' à 'Tradução de percepções em especificações'.",
+            C: "Incorreta. GAP 3 liga 'Tradução de percepções em especificações' à 'Entrega do serviço'.",
+            E: "Incorreta. GAP 5 liga 'Expectativas do serviço' à 'Percepção do serviço'."
+          },
+          dificuldade: "difícil", tipo: "interpretação", referencia: "Tópico 05", pagina: "p. 45", tags: ["SERVQUAL", "GAP 4", "diagrama"]
+        },
+        {
+          id: "Q014", unidade: "U1", assunto: "1.4", subtopico: "Pós-venda e suporte ao produto físico",
+          enunciado: "Sobre os serviços de suporte e pós-venda relacionados a produtos físicos (T05, p. 48–49), assinale a alternativa correta.",
+          alternativas: {
+            A: "Os clientes preocupam-se principalmente com confiabilidade/frequência de defeitos, demora no atendimento e despesas correntes.",
+            B: "Os fabricantes cobram preços altíssimos pelo produto principal e distribuem peças de reposição gratuitamente.",
+            C: "A terceirização para revendedores autorizados elimina o surgimento de prestadoras de serviços independentes.",
+            D: "Bons departamentos de atendimento limitam-se a transferir ligações sem acompanhar a resolução.",
+            E: "O negócio de peças e serviços não gera retorno financeiro relevante para os fabricantes."
+          },
+          correta: "A",
+          justificativa: "Conforme T05 (p. 48), os clientes apresentam três preocupações específicas sobre serviços de suporte: confiabilidade e frequência dos defeitos, demora e despesas correntes.",
+          explicacoes_incorretas: {
+            B: "Incorreta. Ocorre o inverso: fabricantes passam a cobrar pouco pelos produtos e compensam fixando altos preços por peças e serviços (p. 49).",
+            C: "Incorreta. Surgem prestadoras independentes oferecendo preço baixo ou atendimento ágil (p. 49).",
+            D: "Incorreta. Departamentos eficientes recebem solicitações/reclamações e as resolvem com rapidez (p. 48).",
+            E: "Incorreta. Os fabricantes descobrem que podem ganhar bom dinheiro operando peças e serviços (p. 49)."
+          },
+          dificuldade: "médio", tipo: "conceitual", referencia: "Tópico 05", pagina: "p. 48–49", tags: ["pós-venda", "suporte", "peças e serviços"]
+        },
+        {
+          id: "Q015", unidade: "U1", assunto: "1.5", subtopico: "Ciclo de vida do produto e serviço",
+          enunciado: "Analisando o quadro das fases do ciclo de vida (T05, p. 52) e o detalhamento de cada estágio (p. 54–57), em qual fase ocorrem simultaneamente: concorrência reduzida, oferta de 'best sellers', promoção mínima e redução dos pontos de vendas?",
+          alternativas: {
+            A: "Introdução (Lançamento).",
+            B: "Crescimento.",
+            C: "Maturidade.",
+            D: "Declínio.",
+            E: "Desenvolvimento pré-lançamento."
+          },
+          correta: "D",
+          justificativa: "Na tabela da p. 52 do T05, a coluna 'Declínio' indica: Objetivo = Retirada; Concorrência = Reduzida; Produtos = Best sellers; Preço = Manter-se competitivo; Promoção = Promoção mínima; Distribuição = Redução dos pontos de vendas.",
+          explicacoes_incorretas: {
+            A: "Incorreta. No Lançamento o produto é único, promoção é informar/educar e distribuição é limitada.",
+            B: "Incorreta. No Crescimento a concorrência é crescente e há mais versões do produto.",
+            C: "Incorreta. Na Maturidade a concorrência é grande, a linha é completa e há número máximo de pontos de venda.",
+            E: "Incorreta. No Desenvolvimento ainda não há vendas nem distribuição."
+          },
+          dificuldade: "médio", tipo: "classificação", referencia: "Tópico 05", pagina: "p. 52 e 57", tags: ["ciclo de vida", "declínio"]
+        },
+        {
+          id: "Q016", unidade: "U2", assunto: "2.1", subtopico: "Fundamentos e Precificação digital",
+          enunciado: "Na precificação no mundo digital (T06, p. 6), qual conjunto de ações é atribuído ao COMPRADOR?",
+          alternativas: {
+            A: "Ajustar preços instantaneamente conforme estoque e monitorar comportamento.",
+            B: "Comparações instantâneas, verificação de preços no PDV via celular, definição do próprio preço e obtenção de produtos grátis.",
+            C: "Preparar ofertas personalizadas e restringir acesso a preços especiais.",
+            D: "Ignorar o mix de marketing e fixar margens setoriais estáticas.",
+            E: "Delegar preços aos gerentes de divisão e integrar vendas com finanças."
+          },
+          correta: "B",
+          justificativa: "Conforme T06 (p. 6), o Comprador ganha poder para: comparações instantâneas, verificação de preços no PDV via celular, definição do próprio preço e obtenção de produtos grátis.",
+          explicacoes_incorretas: {
+            A: "Incorreta. São ações do Vendedor.",
+            C: "Incorreta. Preparar ofertas personalizadas e dar acesso a preços especiais são ações do Vendedor.",
+            D: "Incorreta. São erros comuns de precificação das empresas (p. 8).",
+            E: "Incorreta. Trata-se da organização interna da precificação (p. 7)."
+          },
+          dificuldade: "fácil", tipo: "conceitual", referencia: "Tópico 06", pagina: "p. 6", tags: ["precificação digital", "comprador"]
+        },
+        {
+          id: "Q017", unidade: "U2", assunto: "2.2", subtopico: "Psicologia do consumidor e Preço do mix",
+          enunciado: "Na psicologia de preços (T06, p. 11–13), preços terminados em dígitos como 9 (ex.: R$ 19,90) exploram qual fenômeno, e como se denomina a estratégia de vender resíduos da produção para reduzir o custo do produto principal?",
+          alternativas: {
+            A: "Preços de referência; Preço composto.",
+            B: "Preços psicológicos (números quebrados); Preço para subprodutos.",
+            C: "Relação preço × qualidade; Preço para produtos complementares.",
+            D: "Limite mínimo de preço; Preço para características opcionais.",
+            E: "Preço justo; Preço para pacote de produtos."
+          },
+          correta: "B",
+          justificativa: "Conforme T06 (p. 11 e 13), preços terminados em 9 são Preços Psicológicos (números quebrados), e a venda de resíduos para abater o custo do produto principal denomina-se Preço para Subprodutos.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Preços de referência são comparações na memória/mercado; preço composto é taxa fixa + uso.",
+            C: "Incorreta. Produtos complementares referem-se a produto principal barato e refis caros.",
+            D: "Incorreta. Características opcionais cobram por extras.",
+            E: "Incorreta. Pacote de produtos oferece desconto na venda conjunta."
+          },
+          dificuldade: "médio", tipo: "conceitual", referencia: "Tópico 06", pagina: "p. 11 e 13", tags: ["preços psicológicos", "subprodutos", "mix"]
+        },
+        {
+          id: "Q018", unidade: "U2", assunto: "2.3", subtopico: "Seis etapas e Elasticidade da demanda",
+          enunciado: "Conforme as seis etapas de determinação de preços (T06, p. 16–18), após definir o objetivo da precificação (Etapa 1), qual é a Etapa 2 e como se comporta a demanda inelástica?",
+          alternativas: {
+            A: "Estimativa de custos; mudança no preço altera drasticamente a quantidade demandada.",
+            B: "Determinação da demanda; mudança no preço afeta pouco a quantidade demandada (ex.: necessidade básica).",
+            C: "Análise da concorrência; preço elevado reduz o custo fixo unitário.",
+            D: "Seleção do método de markup; elasticidade igual a zero em bens de luxo.",
+            E: "Seleção do preço final; curva de demanda positivamente inclinada."
+          },
+          correta: "B",
+          justificativa: "Conforme T06 (p. 16 e 18), a Etapa 2 é a Determinação da demanda. Na Demanda Inelástica, uma mudança no preço afeta pouco a demanda (ex.: produtos de necessidade básica, onde o preço cai de $15 para $10 e a quantidade sobe apenas de 100 para 105).",
+          explicacoes_incorretas: {
+            A: "Incorreta. Estimativa de custos é a Etapa 3, e alteração drástica define demanda elástica.",
+            C: "Incorreta. Análise da concorrência é a Etapa 4.",
+            D: "Incorreta. Seleção do método é a Etapa 5.",
+            E: "Incorreta. Seleção do preço final é a Etapa 6."
+          },
+          dificuldade: "fácil", tipo: "conceitual", referencia: "Tópico 06", pagina: "p. 16 e 18", tags: ["seis etapas", "demanda inelástica"]
+        },
+        {
+          id: "Q019", unidade: "U2", assunto: "2.3", subtopico: "Cálculo de Markup e Retorno-Alvo",
+          enunciado: "Uma empresa tem custo variável unitário de US$ 10,00, custos fixos de US$ 300.000,00 e espera vender 50.000 unidades (custo unitário = US$ 16,00). Se optar pelo método de Markup desejando retorno de 20% sobre as vendas, ou pelo método de Retorno-Alvo com retorno de 20% sobre capital investido de US$ 1.000.000,00, quais serão os preços obtidos, respectivamente?",
+          alternativas: {
+            A: "US$ 20,00 e US$ 20,00.",
+            B: "US$ 19,20 e US$ 20,00.",
+            C: "US$ 20,00 e US$ 24,00.",
+            D: "US$ 18,00 e US$ 22,00.",
+            E: "US$ 25,00 e US$ 20,00."
+          },
+          correta: "A",
+          justificativa: "Conforme os cálculos oficiais do T06 (p. 22–23):\n• Markup: US$ 16 / (1 - 0,20) = US$ 16 / 0,80 = US$ 20,00.\n• Retorno-Alvo: US$ 16 + (0,20 × US$ 1.000.000) / 50.000 = US$ 16 + US$ 4 = US$ 20,00.",
+          explicacoes_incorretas: {
+            B: "Incorreta. Multiplica 16 × 1,20 no markup em vez de dividir por (1 - 0,20).",
+            C: "Incorreta. Erra o segundo termo do retorno-alvo.",
+            D: "Incorreta. Ambos os valores estão incorretos.",
+            E: "Incorreta. Divide 16 por 0,64 no markup."
+          },
+          dificuldade: "médio", tipo: "cálculo", referencia: "Tópico 06", pagina: "p. 22–23", tags: ["cálculo", "markup", "retorno-alvo"]
+        },
+        {
+          id: "Q020", unidade: "U2", assunto: "2.3", subtopico: "Cálculo de Ponto de Equilíbrio e Valor Percebido",
+          enunciado: "Com custos fixos de US$ 300.000,00, custo variável unitário de US$ 10,00 e preço de venda de US$ 20,00, o ponto de equilíbrio ocorre em 30.000 unidades (T06, p. 24). Se os custos fixos aumentarem para US$ 360.000,00 mantendo preço e custo variável, qual será o novo volume do ponto de equilíbrio?",
+          alternativas: {
+            A: "30.000 unidades.",
+            B: "36.000 unidades.",
+            C: "18.000 unidades.",
+            D: "40.000 unidades.",
+            E: "24.000 unidades."
+          },
+          correta: "B",
+          justificativa: "Aplicando a fórmula do T06 (p. 24): Volume do ponto de equilíbrio = Custo fixo / (Preço - Custo variável) = US$ 360.000 / (US$ 20 - US$ 10) = US$ 360.000 / US$ 10 = 36.000 unidades.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Ignora o acréscimo de US$ 60.000 nos custos fixos.",
+            C: "Incorreta. Divide pelo preço (US$ 20) sem descontar o custo variável (US$ 10).",
+            D: "Incorreta. Erro aritmético na divisão.",
+            E: "Incorreta. Reduz o volume quando um aumento de custo fixo exige maior volume para empatar."
+          },
+          dificuldade: "médio", tipo: "cálculo", referencia: "Tópico 06", pagina: "p. 24", tags: ["cálculo", "ponto de equilíbrio"]
+        },
+        {
+          id: "Q021", unidade: "U2", assunto: "2.4", subtopico: "Estratégias de precificação",
+          enunciado: "Plataformas digitais como Spotify, Canva e ChatGPT oferecem acesso gratuito a recursos básicos e cobram assinatura por funcionalidades avançadas, enquanto Uber, Airbnb e DogHero conectam usuários para compartilhamento de ativos. Esses dois modelos correspondem, respectivamente, a:",
+          alternativas: {
+            A: "Precificação participativa e Estratégia de locação.",
+            B: "Freemium e Economia compartilhada.",
+            C: "Economia compartilhada e Freemium.",
+            D: "Estratégia de locação e Precificação participativa.",
+            E: "Freemium e Precificação participativa."
+          },
+          correta: "B",
+          justificativa: "Conforme T06 (p. 29 e 31), Spotify, Canva e ChatGPT ilustram o modelo Freemium, enquanto Uber, Airbnb e DogHero ilustram a Economia Compartilhada.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Precificação participativa é exemplificada pelo eBay, e locação por Mottu e Movida.",
+            C: "Incorreta. Inverte a ordem das estratégias.",
+            D: "Incorreta. Nenhuma das duas corresponde aos exemplos citados.",
+            E: "Incorreta. O segundo grupo refere-se à economia compartilhada, não participativa."
+          },
+          dificuldade: "fácil", tipo: "classificação", referencia: "Tópico 06", pagina: "p. 29 e 31", tags: ["freemium", "economia compartilhada"]
+        },
+        {
+          id: "Q022", unidade: "U2", assunto: "2.5", subtopico: "Descontos, Preço Promocional e Discriminatório",
+          enunciado: "Assinale a alternativa que identifica corretamente uma modalidade de Preço Promocional (T06, p. 37) e os três graus de Preço Discriminatório (T06, p. 38).",
+          alternativas: {
+            A: "Preço 'isca' (redução de marcas conhecidas para atrair fluxo); 1º grau (por exigência individual), 2º grau (por volume) e 3º grau (por classes de compradores).",
+            B: "Escambo; 1º grau (por volume), 2º grau (por localização) e 3º grau (por cliente individual).",
+            C: "Desconto funcional; 1º grau (sazonal), 2º grau (trade-in) e 3º grau (pagamento em dia).",
+            D: "Acordo de recompra; 1º grau (segmento), 2º grau (canal) e 3º grau (imagem).",
+            E: "Preço composto; 1º grau (extorsionário), 2º grau (unbundling) e 3º grau (reajuste)."
+          },
+          correta: "A",
+          justificativa: "Conforme T06 (p. 37–38), Preço 'isca' é uma técnica de preço promocional, e o preço discriminatório divide-se em 1º grau (exigência individual), 2º grau (volume maior) e 3º grau (classes de compradores: segmento, versão, imagem, canal, localização, período).",
+          explicacoes_incorretas: {
+            B: "Incorreta. Escambo é preço geográfico e os graus estão invertidos.",
+            C: "Incorreta. Mistura descontos e concessões (p. 36) com graus de discriminação.",
+            D: "Incorreta. Segmento, canal e imagem são todos exemplos do 3º grau.",
+            E: "Incorreta. Unbundling e reajuste são formas de aumento de preços (p. 40)."
+          },
+          dificuldade: "médio", tipo: "classificação", referencia: "Tópico 06", pagina: "p. 37–38", tags: ["preço promocional", "preço discriminatório"]
+        },
+        {
+          id: "Q023", unidade: "U2", assunto: "2.5", subtopico: "Aumento de preços e Reação à concorrência",
+          enunciado: "Diante de uma redução de preços iniciada por um concorrente, como uma empresa que atua em um mercado DIFERENCIADO pode reagir segundo o Tópico 06 (p. 42)?",
+          alternativas: {
+            A: "Reforçar a diferenciação, criar uma linha de baixo custo ou reduzir seus preços.",
+            B: "Obrigatoriamente igualar o menor preço em todos os casos, pois mercados diferenciados impedem qualquer outra ação.",
+            C: "Abandonar imediatamente o mercado sem analisar se a mudança do concorrente é temporária ou permanente.",
+            D: "Aplicar exclusivamente cláusulas de reajuste inflacionário sobre os contratos vigentes.",
+            E: "Eliminar todos os planos de contingência para evitar custos administrativos."
+          },
+          correta: "A",
+          justificativa: "Conforme T06 (p. 42), em mercados homogêneos geralmente é necessário acompanhar a redução ou agregar valor, enquanto em mercados diferenciados a empresa pode optar por reforçar a diferenciação, criar uma linha de baixo custo ou reduzir seus preços.",
+          explicacoes_incorretas: {
+            B: "Incorreta. Acompanhar obrigatoriamente é típico de mercados homogêneos, não diferenciados.",
+            C: "Incorreta. O slide recomenda analisar intenções do concorrente e verificar se a mudança é temporária ou permanente.",
+            D: "Incorreta. Cláusulas de reajuste são táticas de aumento de preços (p. 40).",
+            E: "Incorreta. O material recomenda preparar planos de contingência para responder rapidamente."
+          },
+          dificuldade: "médio", tipo: "conceitual", referencia: "Tópico 06", pagina: "p. 42", tags: ["reação à concorrência", "mercados diferenciados"]
+        },
+        {
+          id: "Q024", unidade: "U3", assunto: "3.1", subtopico: "Branding, Brand Equity e Modelos",
+          enunciado: "No modelo BAV (BrandAsset® Valuator) apresentado no Tópico 07 (p. 10), os quatro pilares avaliados agrupam-se em duas dimensões maiores. Quais pilares compõem a 'Força da Marca' (principal indicador de valor de crescimento futuro)?",
+          alternativas: {
+            A: "Diferenciação Potencial e Relevância.",
+            B: "Estima e Conhecimento.",
+            C: "Poder e Premium.",
+            D: "Proeminência e Ressonância.",
+            E: "Lealdade e Ativos Proprietários."
+          },
+          correta: "A",
+          justificativa: "Conforme o gráfico do BAV no T07 (p. 10), Diferenciação Potencial + Relevância indicam a 'Força da Marca' (valor de crescimento futuro), enquanto Estima + Conhecimento indicam a 'Reputação da Marca' (valor operacional corrente).",
+          explicacoes_incorretas: {
+            B: "Incorreta. Estima e Conhecimento compõem a Reputação da Marca.",
+            C: "Incorreta. Poder e Premium pertencem ao modelo BrandDynamics (p. 11).",
+            D: "Incorreta. Proeminência e Ressonância pertencem à Pirâmide de Ressonância da Marca (p. 12).",
+            E: "Incorreta. Pertencem ao diagrama geral de Brand Equity (p. 7)."
+          },
+          dificuldade: "fácil", tipo: "conceitual", referencia: "Tópico 07", pagina: "p. 10", tags: ["BAV", "força da marca", "reputação"]
+        },
+        {
+          id: "Q025", unidade: "U3", assunto: "3.1", subtopico: "Modelo BrandDynamics e Pirâmide de Ressonância",
+          enunciado: "Sobre o Modelo BrandDynamics (Millward Brown, T07, p. 11), quais são os três pontos essenciais avaliados e os três resultados que eles refletem no mercado?",
+          alternativas: {
+            A: "Pontos: Significativa, Diferente e Relevante; Resultados: Poder, Premium e Potencial.",
+            B: "Pontos: Identidade, Significado e Resposta; Resultados: Julgamentos, Sensações e Imagem.",
+            C: "Pontos: Diferenciação, Estima e Conhecimento; Resultados: Força, Reputação e Margem.",
+            D: "Pontos: Reconhecimento, Lealdade e Qualidade; Resultados: Patentes, Logos e Slogans.",
+            E: "Pontos: Cobertura, Contribuição e Custo; Resultados: Alcance, Frequência e Vendas."
+          },
+          correta: "A",
+          justificativa: "Conforme T07 (p. 11), o modelo BrandDynamics avalia se a marca é Significativa, Diferente e Relevante, refletindo três resultados: Poder (participação nas vendas), Premium (cobrar preços acima da média) e Potencial (crescimento do valor da marca).",
+          explicacoes_incorretas: {
+            B: "Incorreta. Pertencem à Pirâmide de Ressonância da Marca (p. 12).",
+            C: "Incorreta. Pertencem ao modelo BAV (p. 10).",
+            D: "Incorreta. Pertencem ao diagrama de Brand Equity (p. 7).",
+            E: "Incorreta. Pertencem aos critérios da CIM (p. 35)."
+          },
+          dificuldade: "médio", tipo: "classificação", referencia: "Tópico 07", pagina: "p. 11", tags: ["BrandDynamics", "Millward Brown"]
+        },
+        {
+          id: "Q026", unidade: "U3", assunto: "3.2", subtopico: "Valoração de marca e Caso BelaSucos",
+          enunciado: "No estudo de caso da marca BelaSucos pelo método Relief from Royalty (T07, p. 18–21), o Valor Presente dos fluxos explícitos de 5 anos (2027–2031) totalizou R$ 3,745 milhões e o Valor Presente do Valor Terminal (perpetuidade após 2031) totalizou R$ 6,084 milhões, resultando em R$ 9,829 milhões. Qual percentual do valor total da marca provém do período após 2031?",
+          alternativas: {
+            A: "38,1%.",
+            B: "50,0%.",
+            C: "61,9%.",
+            D: "34,0%.",
+            E: "14,0%."
+          },
+          correta: "C",
+          justificativa: "Conforme T07 (p. 21): VP Terminal / Valor Total = R$ 6,084 mi / R$ 9,829 mi ≈ 0,619, ou seja, 61,9% do valor da marca vem do período após 2031 (perpetuidade).",
+          explicacoes_incorretas: {
+            A: "Incorreta. 38,1% corresponde à parcela dos 5 anos explícitos (3,745 / 9,829).",
+            B: "Incorreta. Não há divisão igualitária entre projeção explícita e perpetuidade.",
+            D: "Incorreta. 34% é a alíquota de tributos sobre o lucro.",
+            E: "Incorreta. 14% a.a. é a taxa de desconto (k)."
+          },
+          dificuldade: "médio", tipo: "cálculo", referencia: "Tópico 07", pagina: "p. 21", tags: ["cálculo", "BelaSucos", "perpetuidade", "valor terminal"]
+        },
+        {
+          id: "Q027", unidade: "U3", assunto: "3.3", subtopico: "Macromodelo e Micromodelos da comunicação",
+          enunciado: "No quadro comparativo dos quatro micromodelos de comunicação (T07, p. 26), o 'Modelo de inovação-adoção' apresenta cinco etapas distribuídas nos estágios Cognitivo, Afetivo e Comportamental. Qual é a sequência exata dessas cinco etapas?",
+          alternativas: {
+            A: "Atenção → Interesse → Desejo → Ação → Compra.",
+            B: "Conscientização → Interesse → Avaliação → Experimentação → Adoção.",
+            C: "Conscientização → Conhecimento → Simpatia → Preferência → Convicção.",
+            D: "Exposição → Recepção → Resposta cognitiva → Atitude → Intenção.",
+            E: "Emissor → Codificação → Mensagem → Decodificação → Receptor."
+          },
+          correta: "B",
+          justificativa: "Na terceira coluna da tabela da p. 26 do T07 ('Modelo de inovação-adoção'), as etapas são: Conscientização (Cognitivo) → Interesse e Avaliação (Afetivo) → Experimentação e Adoção (Comportamental).",
+          explicacoes_incorretas: {
+            A: "Incorreta. Mistura AIDA (Atenção, Interesse, Desejo, Ação) com Hierarquia de Efeitos (Compra).",
+            C: "Incorreta. Corresponde às cinco primeiras etapas do Modelo da Hierarquia de Efeitos.",
+            D: "Incorreta. Corresponde às cinco primeiras etapas do Modelo de Comunicação.",
+            E: "Incorreta. Refere-se aos elementos do Macromodelo (p. 25)."
+          },
+          dificuldade: "difícil", tipo: "classificação", referencia: "Tópico 07", pagina: "p. 26", tags: ["micromodelos", "inovação-adoção"]
+        },
+        {
+          id: "Q028", unidade: "U3", assunto: "3.4", subtopico: "Mix de comunicação e Hierarquia de efeitos",
+          enunciado: "Qual alternativa apresenta todas as oito ferramentas do Mix de Comunicação de Marketing listadas no Tópico 07 (p. 29)?",
+          alternativas: {
+            A: "Propaganda; Promoção de vendas; Eventos e experiências; Relações públicas e publicidade; Marketing on-line e de mídias sociais; Mobile marketing; Marketing direto e interativo; Vendas pessoais.",
+            B: "Produto; Preço; Praça; Promoção; Pessoas; Processos; Evidências físicas; Produtividade.",
+            C: "Cobertura; Contribuição; Compartilhamento; Complementaridade; Versatilidade; Custo; Alcance; Frequência.",
+            D: "Sites; E-mail marketing; Banners; SEO; Blogs; Fóruns; Redes sociais; Telemarketing.",
+            E: "Propaganda; Embalagem; Rótulo; Pós-venda; CRM; ERP; BI; Benchmarking."
+          },
+          correta: "A",
+          justificativa: "Conforme a tabela do T07 (p. 29), as 8 ferramentas oficiais são exatamente: Propaganda, Promoção de vendas, Eventos e experiências, Relações públicas e publicidade, Marketing on-line e de mídias sociais, Mobile marketing, Marketing direto e interativo e Vendas pessoais.",
+          explicacoes_incorretas: {
+            B: "Incorreta. Refere-se aos 8 Ps do marketing de serviços.",
+            C: "Incorreta. Mistura os 6 critérios da CIM com métricas de alcance.",
+            D: "Incorreta. São opções específicas de comunicação digital.",
+            E: "Incorreta. Mistura ferramentas de gestão e produto."
+          },
+          dificuldade: "fácil", tipo: "classificação", referencia: "Tópico 07", pagina: "p. 29", tags: ["mix de comunicação", "8 ferramentas"]
+        },
+        {
+          id: "Q029", unidade: "U3", assunto: "3.5", subtopico: "Comunicação Integrada de Marketing (CIM)",
+          enunciado: "Ao planejar uma campanha multicanal usando os 6 critérios do memorando de Marketing (T07, p. 35), o gestor avalia 'a capacidade de a comunicação funcionar com consumidores que viram ou não outras peças anteriores'. Esse critério denomina-se:",
+          alternativas: {
+            A: "Cobertura.",
+            B: "Contribuição.",
+            C: "Compartilhamento.",
+            D: "Complementaridade.",
+            E: "Versatilidade."
+          },
+          correta: "E",
+          justificativa: "Conforme T07 (p. 35), Versatilidade é a capacidade da comunicação funcionar tanto com consumidores que viram quanto com os que não viram outras peças anteriores.",
+          explicacoes_incorretas: {
+            A: "Incorreta. Cobertura é a proporção do público alcançada e a sobreposição.",
+            B: "Incorreta. Contribuição é a capacidade inerente de gerar resposta sem apoio de outros meios.",
+            C: "Incorreta. Compartilhamento é o reforço das mesmas associações em diferentes mídias.",
+            D: "Incorreta. Complementaridade é enfatizar aspectos distintos da marca em diferentes mídias."
+          },
+          dificuldade: "médio", tipo: "conceitual", referencia: "Tópico 07", pagina: "p. 35", tags: ["CIM", "versatilidade", "seis critérios"]
+        },
+        {
+          id: "Q030", unidade: "U3", assunto: "3.6", subtopico: "Comunicações digitais, Boca a boca e Mobile",
+          enunciado: "De acordo com os dados de pesquisas apresentados no Tópico 07 (p. 43) e as diretrizes de comunicação digital (p. 40 e 46), assinale a alternativa correta.",
+          alternativas: {
+            A: "Segundo a TIC Domicílios 2024, 73 milhões de brasileiros realizaram compras pela internet, sendo os Marketplaces o canal mais utilizado (90%).",
+            B: "Os 7 Cs de um site eficaz são: Custo, Concorrência, Cliente, Canal, Crédito, Contrato e Cobrança.",
+            C: "Segundo o estudo IAB Brasil e IBOPE (Digital AdSpend 2026, ano-base 2025), o investimento total em publicidade digital no Brasil foi de R$ 42,7 bilhões, liderado por Portais e verticais (55%).",
+            D: "No Mobile Marketing, recomenda-se preencher 90% da tela com texto explicativo longo e usar no mínimo quatro cores vivas.",
+            E: "Na comunicação boca a boca, a maior parte das conversas sobre marcas já ocorre exclusivamente em blogs corporativos, sem interação presencial."
+          },
+          correta: "A",
+          justificativa: "Conforme o gráfico central do T07 (p. 43), a pesquisa CGI.br/NIC.br/Cetic.br (TIC Domicílios 2024, indicador H9) aponta que 73 milhões de brasileiros compraram pela internet (46% dos usuários), com 90% utilizando marketplaces, 65% aplicativos de lojas, 35% site da própria loja, 31% apps de mensagens e 22% redes sociais.",
+          explicacoes_incorretas: {
+            B: "Incorreta. Os 7 Cs do site (p. 40) são: contexto, conteúdo, comunidade, customização, comunicação, conexão e comércio.",
+            C: "Incorreta. Os 55% do investimento de R$ 42,7 bilhões corresponderam às Redes Sociais (Portais e verticais tiveram 19%).",
+            D: "Incorreta. O texto deve ocupar até 50% da tela com uso de uma ou duas cores vivas (p. 46).",
+            E: "Incorreta. O slide da p. 45 destaca que 'grande parte das conversas ainda ocorre presencialmente'."
+          },
+          dificuldade: "médio", tipo: "interpretação", referencia: "Tópico 07", pagina: "p. 40, 43, 45–46", tags: ["TIC Domicílios 2024", "marketplaces", "7 Cs", "mobile"]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ESTADO PERSISTENTE E GERENCIAMENTO DE DADOS (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = "studylab_ufc_merc_v1";
+
+    const DEFAULT_STATE = {
+      view: "inicio",
+      selectedUnit: "U1",
+      selectedSubject: "1.1",
+      studyTab: "resumo", // resumo | questoes | flashcards | notas
+      answers: {}, // { Q001: { selected: "B", correct: true, timestamp: 123456 } }
+      favorites: [], // ["Q001"]
+      flagged: [], // ["Q002"]
+      notes: {}, // { "1.1": "Texto da anotação..." }
+      flashcardProgress: {}, // { "FC-1.1-1": { intervalDays: 1, nextReview: 0, rating: "bom" } }
+      simulados: [], // [{ id, date, scope, total, correct, wrong, blank, score, timeSec, details }]
+      studyTimeSec: 0,
+      lastSession: { unit: "U1", subject: "1.1", questionIndex: 0 },
+      settings: {
+        dailyGoal: 15,
+        simuladoMinutes: 30,
+        sounds: true,
+        immediateFeedback: true,
+        theme: "auto" // auto | light | dark
+      }
+    };
+
+    let DB = structuredClone(DEFAULT_DB);
+    let STATE = loadState();
+
+    // Tenta carregar questoes.json externo caso esteja servido via HTTP/HTTPS
+    fetch("questoes.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(external => {
+        if (external && Array.isArray(external.questoes) && external.questoes.length > 0) {
+          DB = external;
+          render();
+        }
+      })
+      .catch(() => { /* Execução local via file:// usa DEFAULT_DB embutido sem erros */ });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      } catch (e) {
+        console.warn("Falha ao salvar no localStorage:", e);
+      }
+    }
+
+    // Contador real de tempo ativo na plataforma
+    setInterval(() => {
+      if (!document.hidden) {
+        STATE.studyTimeSec = (STATE.studyTimeSec || 0) + 5;
+        saveState();
+      }
+    }, 5000);
+
+    // Som sutil via Web Audio API (sem arquivos externos)
+    function playFeedbackSound(isCorrect) {
+      if (!STATE.settings.sounds) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(isCorrect ? 660 : 240, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. TEMA CLARO / ESCURO
+    // =========================================================================
+    function applyTheme() {
+      const pref = STATE.settings.theme;
+      let effective = pref;
+      if (pref === "auto") {
+        effective = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", effective);
+    }
+
+    applyTheme();
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+
+    document.getElementById("btnToggleTheme").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      STATE.settings.theme = current === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    // =========================================================================
+    // 4. NAVEGAÇÃO E ROTEAMENTO
+    // =========================================================================
+    function navigateTo(view) {
+      STATE.view = view;
+      saveState();
+      updateNavUI();
+      render();
+    }
+
+    function updateNavUI() {
+      const titles = {
+        inicio: "StudyLab — Início",
+        estudar: "StudyLab — Estudar Conteúdo & Questões",
+        simulado: "StudyLab — Simulado de Prova",
+        revisao: "StudyLab — Revisão & Flashcards",
+        desempenho: "StudyLab — Desempenho Real",
+        config: "StudyLab — Configurações & Backup"
+      };
+      document.getElementById("headerTitle").textContent = titles[STATE.view] || "StudyLab";
+
+      document.querySelectorAll("#mobileMenu button, #desktopMenu button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === STATE.view);
+      });
+    }
+
+    document.querySelectorAll("#mobileMenu button, #desktopMenu button").forEach(btn => {
+      btn.addEventListener("click", () => navigateTo(btn.dataset.view));
+    });
+
+    // =========================================================================
+    // 5. UTILITÁRIOS ANALÍTICOS (100% DADOS REAIS DO USUÁRIO)
+    // =========================================================================
+    function getAllSubjects() {
+      return DB.unidades.flatMap(u => u.assuntos.map(a => ({ ...a, unidadeId: u.id, unidadeTitulo: u.titulo })));
+    }
+
+    function getMetrics() {
+      const totalQuestions = DB.questoes.length;
+      const answeredEntries = Object.entries(STATE.answers);
+      const answeredCount = answeredEntries.length;
+      const correctCount = answeredEntries.filter(([, v]) => v.correct).length;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const overallProgress = totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
+
+      // Respondidas hoje
+      const todayStr = new Date().toDateString();
+      const todayCount = answeredEntries.filter(([, v]) => new Date(v.timestamp).toDateString() === todayStr).length;
+
+      // Por assunto
+      const bySubject = {};
+      getAllSubjects().forEach(s => {
+        const qs = DB.questoes.filter(q => q.assunto === s.id);
+        const ans = qs.filter(q => STATE.answers[q.id]);
+        const ok = ans.filter(q => STATE.answers[q.id].correct);
+        bySubject[s.id] = {
+          ...s,
+          total: qs.length,
+          answered: ans.length,
+          correct: ok.length,
+          acc: ans.length > 0 ? Math.round((ok.length / ans.length) * 100) : null,
+          lastTs: ans.reduce((max, q) => Math.max(max, STATE.answers[q.id].timestamp || 0), 0)
+        };
+      });
+
+      const studiedSubjects = Object.values(bySubject)
+        .filter(s => s.answered > 0)
+        .sort((a, b) => b.lastTs - a.lastTs);
+
+      const hardestSubjects = Object.values(bySubject)
+        .filter(s => s.answered > 0 && s.acc < 70)
+        .sort((a, b) => a.acc - b.acc);
+
+      return {
+        totalQuestions,
+        answeredCount,
+        correctCount,
+        accuracy,
+        overallProgress,
+        todayCount,
+        bySubject,
+        studiedSubjects,
+        hardestSubjects
+      };
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const h = Math.floor(m / 60);
+      if (h > 0) return `${h}h ${m % 60}m`;
+      return `${m} min`;
+    }
+
+    // =========================================================================
+    // 6. TELA 1: INÍCIO
+    // =========================================================================
+    function renderInicio(container) {
+      const m = getMetrics();
+      const goalPct = Math.min(100, Math.round((m.todayCount / STATE.settings.dailyGoal) * 100));
+      const wrongCount = Object.values(STATE.answers).filter(a => !a.correct).length;
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <span class="badge badge-accent">${DB.meta.curso}</span>
+              <h2 class="card-title mt-2">${DB.meta.disciplina}</h2>
+              <p class="muted">${DB.meta.professor} • Tópicos 05, 06 e 07</p>
+            </div>
+            <div class="flex-gap">
+              <button class="btn btn-primary" onclick="continueStudying()">▶ Continuar Estudo</button>
+              <button class="btn" onclick="navigateTo('simulado')">⏱️ Novo Simulado</button>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="flex-between">
+              <span class="kpi-label">Progresso Geral do Banco (${m.answeredCount}/${m.totalQuestions} questões)</span>
+              <span class="badge badge-accent">${m.overallProgress}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${m.overallProgress}%"></div></div>
+          </div>
+        </div>
+
+        <div class="grid-4 mb-2">
+          <div class="card">
+            <div class="kpi-label">Questões Respondidas</div>
+            <div class="kpi-value">${m.answeredCount}</div>
+            <div class="kpi-sub">de ${m.totalQuestions} disponíveis</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Percentual de Acertos</div>
+            <div class="kpi-value">${m.accuracy}%</div>
+            <div class="kpi-sub">${m.correctCount} acertos reais</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Meta Diária</div>
+            <div class="kpi-value">${m.todayCount}/${STATE.settings.dailyGoal}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${goalPct}%"></div></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Tempo de Estudo</div>
+            <div class="kpi-value">${formatTime(STATE.studyTimeSec)}</div>
+            <div class="kpi-sub">${STATE.simulados.length} simulado(s) feito(s)</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🕒 Estudados Recentemente</h3>
+            </div>
+            ${m.studiedSubjects.length === 0
+              ? `<p class="muted">Nenhuma questão respondida ainda. Selecione uma unidade em <strong>Estudar</strong> para iniciar.</p>`
+              : m.studiedSubjects.slice(0, 4).map(s => `
+                <div class="flex-between mb-2" style="padding:8px 0; border-bottom:1px solid var(--border-color);">
+                  <div>
+                    <div style="font-weight:700; font-size:0.9rem;">${s.titulo}</div>
+                    <div class="muted">${s.answered}/${s.total} questões • ${s.acc}% acerto</div>
+                  </div>
+                  <button class="btn btn-sm" onclick="openSubject('${s.unidadeId}', '${s.id}', 'questoes')">Abrir</button>
+                </div>
+              `).join("")
+            }
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🎯 Recomendações de Revisão</h3>
+            </div>
+            ${wrongCount > 0 ? `
+              <div class="alt-exp-item mb-2">
+                <strong>${wrongCount} questão(ões) errada(s)</strong> aguardando revisão ativa.
+                <div class="mt-2"><button class="btn btn-sm btn-primary" onclick="navigateTo('revisao')">Revisar Erros Agora</button></div>
+              </div>
+            ` : ""}
+            ${m.hardestSubjects.length > 0 ? m.hardestSubjects.slice(0, 3).map(s => `
+              <div class="alt-exp-item">
+                <strong>Reforço: ${s.titulo}</strong>
+                <div class="muted">Aproveitamento atual: ${s.acc}% (${s.correct}/${s.answered})</div>
+              </div>
+            `).join("") : `<p class="muted">Responda questões nas unidades para gerar recomendações personalizadas baseadas nos seus erros e aproveitamento.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function continueStudying() {
+      const { unit, subject } = STATE.lastSession || { unit: "U1", subject: "1.1" };
+      openSubject(unit, subject, "questoes");
+    }
+
+    function openSubject(unitId, subjectId, tab = "resumo") {
+      STATE.selectedUnit = unitId;
+      STATE.selectedSubject = subjectId;
+      STATE.studyTab = tab;
+      STATE.lastSession = { ...STATE.lastSession, unit: unitId, subject: subjectId };
+      saveState();
+      navigateTo("estudar");
+    }
+
+    // =========================================================================
+    // 7. TELA 2: ESTUDAR (UNIDADES, RESUMO, QUESTÕES, FLASHCARDS, ANOTAÇÕES)
+    // =========================================================================
+    let currentQIndex = 0;
+    let pendingChoice = null;
+    let sessionBatchAnswers = {}; // Usado quando immediateFeedback = false
+
+    function renderEstudar(container) {
+      const m = getMetrics();
+      const unit = DB.unidades.find(u => u.id === STATE.selectedUnit) || DB.unidades[0];
+      const subject = unit.assuntos.find(a => a.id === STATE.selectedSubject) || unit.assuntos[0];
+      STATE.selectedUnit = unit.id;
+      STATE.selectedSubject = subject.id;
+
+      const subjectQuestions = DB.questoes.filter(q => q.assunto === subject.id);
+      if (currentQIndex >= subjectQuestions.length) currentQIndex = 0;
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="grid-2">
+            <div>
+              <label for="selUnit">Unidade da Disciplina</label>
+              <select id="selUnit" onchange="onSelectUnit(this.value)">
+                ${DB.unidades.map(u => `<option value="${u.id}" ${u.id === unit.id ? "selected" : ""}>${u.titulo} (${u.topico})</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label for="selSubject">Assunto</label>
+              <select id="selSubject" onchange="onSelectSubject(this.value)">
+                ${unit.assuntos.map(a => {
+                  const st = m.bySubject[a.id];
+                  return `<option value="${a.id}" ${a.id === subject.id ? "selected" : ""}>${a.titulo} (${st.answered}/${st.total})</option>`;
+                }).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <div class="flex-between">
+              <span class="muted"><strong>Referência:</strong> ${subject.paginas}</span>
+              <span class="badge badge-accent">Progresso: ${m.bySubject[subject.id].answered}/${subjectQuestions.length}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${subjectQuestions.length ? Math.round((m.bySubject[subject.id].answered / subjectQuestions.length) * 100) : 0}%"></div>
+            </div>
+          </div>
+
+          <div class="pill-tabs mt-3">
+            <button class="pill-tab ${STATE.studyTab === 'resumo' ? 'active' : ''}" onclick="setStudyTab('resumo')">📖 Resumo Teórico</button>
+            <button class="pill-tab ${STATE.studyTab === 'questoes' ? 'active' : ''}" onclick="setStudyTab('questoes')">✍️ Questões (${subjectQuestions.length})</button>
+            <button class="pill-tab ${STATE.studyTab === 'flashcards' ? 'active' : ''}" onclick="setStudyTab('flashcards')">🗂️ Flashcards (${subject.flashcards.length})</button>
+            <button class="pill-tab ${STATE.studyTab === 'notas' ? 'active' : ''}" onclick="setStudyTab('notas')">📝 Minhas Anotações</button>
+          </div>
+        </div>
+
+        <div id="studySubView"></div>
+      `;
+
+      const sub = document.getElementById("studySubView");
+      if (STATE.studyTab === "resumo") renderSubjectResumo(sub, subject);
+      else if (STATE.studyTab === "questoes") renderQuestionSolver(sub, unit, subject, subjectQuestions);
+      else if (STATE.studyTab === "flashcards") renderSubjectFlashcards(sub, subject);
+      else if (STATE.studyTab === "notas") renderSubjectNotes(sub, subject);
+    }
+
+    function onSelectUnit(unitId) {
+      const u = DB.unidades.find(x => x.id === unitId);
+      STATE.selectedUnit = unitId;
+      STATE.selectedSubject = u.assuntos[0].id;
+      currentQIndex = 0;
+      pendingChoice = null;
+      saveState();
+      render();
+    }
+
+    function onSelectSubject(subId) {
+      STATE.selectedSubject = subId;
+      currentQIndex = 0;
+      pendingChoice = null;
+      saveState();
+      render();
+    }
+
+    function setStudyTab(tab) {
+      STATE.studyTab = tab;
+      saveState();
+      render();
+    }
+
+    function renderSubjectResumo(el, subject) {
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">${subject.titulo}</h3>
+            <span class="badge">${subject.paginas}</span>
+          </div>
+          <p style="font-size:0.96rem; line-height:1.7;">${subject.resumo}</p>
+          <div class="mt-3 flex-gap">
+            <button class="btn btn-primary" onclick="setStudyTab('questoes')">Resolver Questões deste Assunto →</button>
+            <button class="btn" onclick="setStudyTab('flashcards')">Praticar Flashcards</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. TELA 3: RESOLUÇÃO PROFISSIONAL DE QUESTÕES
+    // =========================================================================
+    function renderQuestionSolver(el, unit, subject, questions) {
+      if (!questions.length) {
+        el.innerHTML = `<div class="card"><p class="muted">Nenhuma questão cadastrada para este assunto.</p></div>`;
+        return;
+      }
+
+      const q = questions[currentQIndex];
+      const savedAns = STATE.answers[q.id];
+      const isFav = STATE.favorites.includes(q.id);
+      const isFlagged = STATE.flagged.includes(q.id);
+      const immediate = STATE.settings.immediateFeedback;
+      const revealed = immediate ? Boolean(savedAns) : Boolean(sessionBatchAnswers[q.id]?.revealed);
+      const chosen = revealed
+        ? (immediate ? savedAns.selected : sessionBatchAnswers[q.id].selected)
+        : (pendingChoice || (!immediate && sessionBatchAnswers[q.id]?.selected) || null);
+
+      const pct = Math.round(((currentQIndex + 1) / questions.length) * 100);
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="flex-between mb-2">
+            <div class="flex-gap">
+              <span class="badge badge-accent">Questão ${currentQIndex + 1} de ${questions.length} (${q.id})</span>
+              <span class="badge">${q.dificuldade.toUpperCase()}</span>
+              <span class="badge">${q.tipo}</span>
+            </div>
+            <div class="flex-gap">
+              <button class="btn btn-sm" onclick="toggleFavorite('${q.id}')">${isFav ? "⭐ Favorita" : "☆ Favoritar"}</button>
+              <button class="btn btn-sm" onclick="toggleFlag('${q.id}')">${isFlagged ? "🚩 Marcada" : "🏳️ Revisar depois"}</button>
+            </div>
+          </div>
+
+          <div class="muted mb-2">${unit.titulo} • ${subject.titulo}</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <p style="font-size:1rem; font-weight:600; margin:16px 0; white-space:pre-line;">${q.enunciado}</p>
+
+          <div>
+            ${Object.entries(q.alternativas).map(([letter, text]) => {
+              let cls = "option-btn";
+              if (revealed) {
+                if (letter === q.correta) cls += " correct";
+                else if (letter === chosen) cls += " wrong";
+              } else if (letter === chosen) {
+                cls += " selected";
+              }
+              return `
+                <button class="${cls}" ${revealed ? "disabled" : ""} onclick="selectOption('${q.id}', '${letter}')">
+                  <span class="option-letter">${letter}</span>
+                  <span>${text}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="flex-between mt-3">
+            <button class="btn" ${currentQIndex === 0 ? "disabled" : ""} onclick="prevQuestion()">← Anterior</button>
+            <div class="flex-gap">
+              ${!revealed ? `
+                <button class="btn btn-primary" ${!chosen ? "disabled" : ""} onclick="confirmAnswer('${q.id}', '${chosen}')">
+                  ${immediate ? "Confirmar Resposta" : "Salvar Resposta"}
+                </button>
+              ` : ""}
+              ${!immediate && Object.keys(sessionBatchAnswers).length > 0 && !revealed ? `
+                <button class="btn btn-success" onclick="revealBatchAnswers()">Corrigir Bloco</button>
+              ` : ""}
+              ${currentQIndex < questions.length - 1 ? `
+                <button class="btn ${revealed ? 'btn-primary' : ''}" onclick="nextQuestion(${questions.length})">Próxima →</button>
+              ` : ""}
+            </div>
+          </div>
+
+          ${revealed ? `
+            <div class="explanation-box">
+              <div class="flex-between mb-2">
+                <strong style="color:${chosen === q.correta ? 'var(--success)' : 'var(--danger)'}; font-size:1rem;">
+                  ${chosen === q.correta ? "✅ Resposta Correta!" : `❌ Resposta Incorreta (Gabarito: ${q.correta})`}
+                </strong>
+                <span class="badge">${q.referencia}, ${q.pagina}</span>
+              </div>
+              <p style="font-size:0.92rem; white-space:pre-line;"><strong>Justificativa do Gabarito (${q.correta}):</strong> ${q.justificativa}</p>
+              <div class="mt-3">
+                <strong style="font-size:0.88rem;">Análise das alternativas incorretas:</strong>
+                ${Object.entries(q.explicacoes_incorretas).map(([alt, exp]) => `
+                  <div class="alt-exp-item"><strong>Alternativa ${alt}:</strong> ${exp}</div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function selectOption(qId, letter) {
+      pendingChoice = letter;
+      if (!STATE.settings.immediateFeedback) {
+        sessionBatchAnswers[qId] = { selected: letter, revealed: false };
+      }
+      render();
+    }
+
+    function confirmAnswer(qId, letter) {
+      if (!letter || letter === "null") return;
+      const q = DB.questoes.find(item => item.id === qId);
+      const isCorrect = letter === q.correta;
+      STATE.answers[qId] = {
+        selected: letter,
+        correct: isCorrect,
+        timestamp: Date.now()
+      };
+      STATE.lastSession = { unit: q.unidade, subject: q.assunto, questionIndex: currentQIndex };
+      saveState();
+
+      if (STATE.settings.immediateFeedback) {
+        playFeedbackSound(isCorrect);
+      } else {
+        sessionBatchAnswers[qId] = { selected: letter, revealed: false };
+        pendingChoice = null;
+      }
+      render();
+    }
+
+    function revealBatchAnswers() {
+      Object.keys(sessionBatchAnswers).forEach(qId => {
+        sessionBatchAnswers[qId].revealed = true;
+      });
+      render();
+    }
+
+    function prevQuestion() {
+      if (currentQIndex > 0) {
+        currentQIndex--;
+        pendingChoice = null;
+        render();
+      }
+    }
+
+    function nextQuestion(total) {
+      if (currentQIndex < total - 1) {
+        currentQIndex++;
+        pendingChoice = null;
+        render();
+      }
+    }
+
+    function toggleFavorite(qId) {
+      const idx = STATE.favorites.indexOf(qId);
+      if (idx >= 0) STATE.favorites.splice(idx, 1);
+      else STATE.favorites.push(qId);
+      saveState();
+      render();
+    }
+
+    function toggleFlag(qId) {
+      const idx = STATE.flagged.indexOf(qId);
+      if (idx >= 0) STATE.flagged.splice(idx, 1);
+      else STATE.flagged.push(qId);
+      saveState();
+      render();
+    }
+
+    function renderSubjectFlashcards(el, subject) {
+      const cards = subject.flashcards || [];
+      if (!cards.length) {
+        el.innerHTML = `<div class="card"><p class="muted">Nenhum flashcard neste assunto.</p></div>`;
+        return;
+      }
+      el.innerHTML = cards.map(fc => `
+        <div class="card">
+          <div class="badge badge-accent mb-2">Flashcard • ${subject.paginas}</div>
+          <p style="font-weight:700; margin-bottom:10px;">${fc.frente}</p>
+          <details>
+            <summary style="cursor:pointer; color:var(--accent); font-weight:700; min-height:36px; display:flex; align-items:center;">Mostrar resposta fundamentada</summary>
+            <p class="mt-2" style="padding:12px; background:var(--bg-tertiary); border-radius:10px; font-size:0.92rem;">${fc.verso}</p>
+          </details>
+        </div>
+      `).join("");
+    }
+
+    function renderSubjectNotes(el, subject) {
+      const currentNote = STATE.notes[subject.id] || "";
+      el.innerHTML = `
+        <div class="card">
+          <h3 class="card-title mb-2">Anotações Pessoais — ${subject.titulo}</h3>
+          <p class="muted mb-2">Suas anotações ficam salvas automaticamente no navegador e são incluídas no backup JSON.</p>
+          <textarea id="noteArea" placeholder="Escreva resumos, fórmulas ou dúvidas sobre ${subject.titulo}...">${currentNote}</textarea>
+          <div class="mt-2 flex-between">
+            <span class="muted" id="noteStatus">Salvo localmente</span>
+            <button class="btn btn-primary btn-sm" onclick="saveNote('${subject.id}')">Salvar Anotação</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveNote(subId) {
+      const val = document.getElementById("noteArea").value;
+      STATE.notes[subId] = val;
+      saveState();
+      const st = document.getElementById("noteStatus");
+      if (st) st.textContent = "Anotação salva às " + new Date().toLocaleTimeString();
+    }
+
+    // =========================================================================
+    // 9. TELA 4: SIMULADOS
+    // =========================================================================
+    let activeSimulado = null;
+    let simTimerHandle = null;
+
+    function renderSimulado(container) {
+      if (activeSimulado && !activeSimulado.finished) {
+        renderActiveSimulado(container);
+        return;
+      }
+      if (activeSimulado && activeSimulado.finished) {
+        renderSimuladoReport(container, activeSimulado);
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="card">
+          <h2 class="card-title mb-2">Configurar Novo Simulado</h2>
+          <p class="muted mb-2">Ambiente cronometrado sem exibição de gabarito durante a execução.</p>
+
+          <div class="grid-2 mt-3">
+            <div>
+              <label for="simScope">Abrangência</label>
+              <select id="simScope" onchange="updateSimSubjectOptions(this.value)">
+                <option value="ALL">Toda a Disciplina (Unidades 1, 2 e 3)</option>
+                ${DB.unidades.map(u => `<option value="${u.id}">${u.titulo}</option>`).join("")}
+                <option value="SUBJECT">Assunto Específico</option>
+              </select>
+            </div>
+            <div id="simSubjectWrap" class="hidden">
+              <label for="simSubjectSel">Escolha o Assunto</label>
+              <select id="simSubjectSel">
+                ${getAllSubjects().map(s => `<option value="${s.id}">${s.titulo}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label for="simQty">Quantidade de Questões</label>
+              <select id="simQty">
+                <option value="5">5 questões (Rápido)</option>
+                <option value="10" selected>10 questões (Padrão)</option>
+                <option value="15">15 questões</option>
+                <option value="20">20 questões</option>
+                <option value="30">30 questões (Completo)</option>
+              </select>
+            </div>
+            <div>
+              <label for="simTime">Tempo Limite (minutos)</label>
+              <input type="number" id="simTime" min="1" max="180" value="${STATE.settings.simuladoMinutes}" />
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block mt-3" onclick="startSimulado()">Iniciar Simulado Agora</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-2">Histórico de Simulados Realizados (${STATE.simulados.length})</h3>
+          ${STATE.simulados.length === 0
+            ? `<p class="muted">Nenhum simulado concluído ainda.</p>`
+            : STATE.simulados.slice().reverse().map(s => `
+              <div class="flex-between" style="padding:10px 0; border-bottom:1px solid var(--border-color);">
+                <div>
+                  <strong>${s.scopeLabel}</strong>
+                  <div class="muted">${new Date(s.date).toLocaleString()} • ${s.correct}/${s.total} acertos (${s.score}%) • Tempo: ${formatTime(s.timeSec)}</div>
+                </div>
+                <span class="badge ${s.score >= 70 ? 'badge-success' : 'badge-warning'}">${s.score}%</span>
+              </div>
+            `).join("")
+          }
+        </div>
+      `;
+    }
+
+    function updateSimSubjectOptions(val) {
+      document.getElementById("simSubjectWrap").classList.toggle("hidden", val !== "SUBJECT");
+    }
+
+    function startSimulado() {
+      const scope = document.getElementById("simScope").value;
+      const qty = parseInt(document.getElementById("simQty").value, 10);
+      const mins = Math.max(1, parseInt(document.getElementById("simTime").value, 10) || 20);
+
+      let pool = [...DB.questoes];
+      let scopeLabel = "Toda a Disciplina";
+
+      if (scope === "SUBJECT") {
+        const subId = document.getElementById("simSubjectSel").value;
+        pool = pool.filter(q => q.assunto === subId);
+        const subObj = getAllSubjects().find(s => s.id === subId);
+        scopeLabel = subObj ? subObj.titulo : subId;
+      } else if (scope !== "ALL") {
+        pool = pool.filter(q => q.unidade === scope);
+        const uObj = DB.unidades.find(u => u.id === scope);
+        scopeLabel = uObj ? uObj.titulo : scope;
+      }
+
+      // Embaralhamento Fisher-Yates
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const selectedQuestions = pool.slice(0, Math.min(qty, pool.length));
+      activeSimulado = {
+        id: "SIM-" + Date.now(),
+        scopeLabel,
+        questions: selectedQuestions,
+        answers: {},
+        flags: [],
+        index: 0,
+        totalSeconds: mins * 60,
+        remainingSeconds: mins * 60,
+        finished: false
+      };
+
+      clearInterval(simTimerHandle);
+      simTimerHandle = setInterval(() => {
+        if (!activeSimulado || activeSimulado.finished) {
+          clearInterval(simTimerHandle);
+          return;
+        }
+        activeSimulado.remainingSeconds--;
+        const timerEl = document.getElementById("simTimerDisplay");
+        if (timerEl) timerEl.textContent = formatCountdown(activeSimulado.remainingSeconds);
+        if (activeSimulado.remainingSeconds <= 0) {
+          finishSimulado(true);
+        }
+      }, 1000);
+
+      render();
+    }
+
+    function formatCountdown(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60).toString().padStart(2, "0");
+      const s = (Math.max(0, sec) % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function renderActiveSimulado(container) {
+      const sim = activeSimulado;
+      const q = sim.questions[sim.index];
+      const chosen = sim.answers[q.id] || null;
+      const isFlag = sim.flags.includes(q.id);
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <span class="badge badge-accent">${sim.scopeLabel}</span>
+              <div class="muted mt-2">Questão ${sim.index + 1} de ${sim.questions.length}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.25rem; font-weight:800; color:var(--accent);" id="simTimerDisplay">
+                ${formatCountdown(sim.remainingSeconds)}
+              </div>
+              <button class="btn btn-sm btn-danger mt-2" onclick="finishSimulado(false)">Finalizar Prova</button>
+            </div>
+          </div>
+
+          <div class="q-map">
+            ${sim.questions.map((item, idx) => {
+              let cls = "q-map-btn";
+              if (idx === sim.index) cls += " current";
+              else if (sim.answers[item.id]) cls += " answered";
+              if (sim.flags.includes(item.id)) cls += " flagged";
+              return `<button class="${cls}" onclick="jumpSimQuestion(${idx})">${idx + 1}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between mb-2">
+            <span class="badge">${q.id} • ${q.dificuldade}</span>
+            <button class="btn btn-sm" onclick="toggleSimFlag('${q.id}')">${isFlag ? "🚩 Marcada para revisão" : "🏳️ Marcar para revisão"}</button>
+          </div>
+          <p style="font-size:1rem; font-weight:600; margin:14px 0; white-space:pre-line;">${q.enunciado}</p>
+
+          ${Object.entries(q.alternativas).map(([letter, text]) => `
+            <button class="option-btn ${chosen === letter ? 'selected' : ''}" onclick="answerSimQuestion('${q.id}', '${letter}')">
+              <span class="option-letter">${letter}</span>
+              <span>${text}</span>
+            </button>
+          `).join("")}
+
+          <div class="flex-between mt-3">
+            <button class="btn" ${sim.index === 0 ? "disabled" : ""} onclick="jumpSimQuestion(${sim.index - 1})">← Anterior</button>
+            ${sim.index < sim.questions.length - 1
+              ? `<button class="btn btn-primary" onclick="jumpSimQuestion(${sim.index + 1})">Próxima →</button>`
+              : `<button class="btn btn-success" onclick="finishSimulado(false)">Concluir e Ver Resultado</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function answerSimQuestion(qId, letter) {
+      activeSimulado.answers[qId] = letter;
+      render();
+    }
+
+    function jumpSimQuestion(idx) {
+      activeSimulado.index = idx;
+      render();
+    }
+
+    function toggleSimFlag(qId) {
+      const idx = activeSimulado.flags.indexOf(qId);
+      if (idx >= 0) activeSimulado.flags.splice(idx, 1);
+      else activeSimulado.flags.push(qId);
+      render();
+    }
+
+    function finishSimulado(autoExpired) {
+      clearInterval(simTimerHandle);
+      const sim = activeSimulado;
+      sim.finished = true;
+      sim.autoExpired = autoExpired;
+
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+
+      sim.questions.forEach(q => {
+        const ans = sim.answers[q.id];
+        if (!ans) {
+          blank++;
+        } else {
+          const ok = ans === q.correta;
+          if (ok) correct++;
+          else wrong++;
+          // Registra também no histórico real do estudante
+          STATE.answers[q.id] = { selected: ans, correct: ok, timestamp: Date.now() };
+        }
+      });
+
+      const total = sim.questions.length;
+      const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const timeSec = sim.totalSeconds - Math.max(0, sim.remainingSeconds);
+
+      const record = {
+        id: sim.id,
+        date: Date.now(),
+        scopeLabel: sim.scopeLabel,
+        total,
+        correct,
+        wrong,
+        blank,
+        score,
+        timeSec
+      };
+      STATE.simulados.push(record);
+      saveState();
+
+      sim.summary = record;
+      render();
+    }
+
+    function renderSimuladoReport(container, sim) {
+      const r = sim.summary;
+      container.innerHTML = `
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <span class="badge ${r.score >= 70 ? 'badge-success' : 'badge-warning'}">
+                ${sim.autoExpired ? "Tempo Esgotado • " : ""}Simulado Concluído
+              </span>
+              <h2 class="card-title mt-2">Relatório de Desempenho — ${r.scopeLabel}</h2>
+            </div>
+            <button class="btn btn-primary" onclick="activeSimulado = null; render();">Novo Simulado</button>
+          </div>
+
+          <div class="grid-4 mt-3">
+            <div class="kpi-box">
+              <div class="kpi-label">Nota / Aproveitamento</div>
+              <div class="kpi-value">${r.score}%</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Acertos</div>
+              <div class="kpi-value" style="color:var(--success);">${r.correct}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Erros / Em branco</div>
+              <div class="kpi-value" style="color:var(--danger);">${r.wrong} / ${r.blank}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Tempo Utilizado</div>
+              <div class="kpi-value">${formatTime(r.timeSec)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-2">Gabarito Comentado de Todas as Questões</h3>
+          ${sim.questions.map((q, i) => {
+            const userAns = sim.answers[q.id];
+            const isOk = userAns === q.correta;
+            return `
+              <div class="alt-exp-item mb-2" style="padding:14px;">
+                <div class="flex-between mb-2">
+                  <strong>${i + 1}. (${q.id}) ${q.subtopico}</strong>
+                  <span class="badge ${!userAns ? 'badge-warning' : (isOk ? 'badge-success' : 'badge-danger')}">
+                    ${!userAns ? `Em branco (Gabarito: ${q.correta})` : (isOk ? `Acertou (${userAns})` : `Marcou ${userAns} • Correta: ${q.correta}`)}
+                  </span>
+                </div>
+                <p class="mb-2">${q.enunciado}</p>
+                <p style="font-size:0.88rem;"><strong>Justificativa (${q.correta}):</strong> ${q.justificativa} <span class="badge">${q.referencia}, ${q.pagina}</span></p>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. TELA 5: REVISÃO & REPETIÇÃO ESPAÇADA (FLASHCARDS + ERROS)
+    // =========================================================================
+    let reviewTab = "flashcards";
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function renderRevisao(container) {
+      const wrongIds = Object.entries(STATE.answers).filter(([, v]) => !v.correct).map(([id]) => id);
+      const favIds = STATE.favorites;
+      const flagIds = STATE.flagged;
+
+      container.innerHTML = `
+        <div class="card">
+          <h2 class="card-title mb-2">Central de Revisão e Recuperação Ativa</h2>
+          <div class="pill-tabs">
+            <button class="pill-tab ${reviewTab === 'flashcards' ? 'active' : ''}" onclick="setReviewTab('flashcards')">🗂️ Flashcards (Repetição Espaçada)</button>
+            <button class="pill-tab ${reviewTab === 'erros' ? 'active' : ''}" onclick="setReviewTab('erros')">❌ Erradas (${wrongIds.length})</button>
+            <button class="pill-tab ${reviewTab === 'favoritas' ? 'active' : ''}" onclick="setReviewTab('favoritas')">⭐ Favoritas (${favIds.length})</button>
+            <button class="pill-tab ${reviewTab === 'marcadas' ? 'active' : ''}" onclick="setReviewTab('marcadas')">🚩 Marcadas (${flagIds.length})</button>
+          </div>
+        </div>
+        <div id="reviewBody"></div>
+      `;
+
+      const body = document.getElementById("reviewBody");
+      if (reviewTab === "flashcards") renderSpacedFlashcards(body);
+      else if (reviewTab === "erros") renderReviewQuestionList(body, wrongIds, "Você ainda não possui questões erradas registradas.");
+      else if (reviewTab === "favoritas") renderReviewQuestionList(body, favIds, "Nenhuma questão favoritada ainda.");
+      else if (reviewTab === "marcadas") renderReviewQuestionList(body, flagIds, "Nenhuma questão marcada para revisão.");
+    }
+
+    function setReviewTab(tab) {
+      reviewTab = tab;
+      fcFlipped = false;
+      render();
+    }
+
+    function renderSpacedFlashcards(el) {
+      const allCards = getAllSubjects().flatMap(s => s.flashcards.map(fc => ({ ...fc, assunto: s.titulo, paginas: s.paginas })));
+      const now = Date.now();
+      const dueCards = allCards.filter(fc => {
+        const prog = STATE.flashcardProgress[fc.id];
+        return !prog || prog.nextReview <= now;
+      });
+      const deck = dueCards.length > 0 ? dueCards : allCards;
+      if (fcIndex >= deck.length) fcIndex = 0;
+      const card = deck[fcIndex];
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="flex-between mb-2">
+            <span class="badge badge-accent">Pendentes hoje: ${dueCards.length} / ${allCards.length}</span>
+            <span class="badge">${card.assunto}</span>
+          </div>
+
+          <div class="flashcard" onclick="fcFlipped = !fcFlipped; render();">
+            <span class="badge mb-2">${fcFlipped ? "RESPOSTA (Toque para voltar)" : "PERGUNTA / CONCEITO (Toque para virar)"}</span>
+            <p style="font-size:1.02rem; font-weight:${fcFlipped ? '500' : '700'};">
+              ${fcFlipped ? card.verso : card.frente}
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <button class="btn btn-danger" onclick="rateFlashcard('${card.id}', 1)">Não lembrei (1 dia)</button>
+            <button class="btn" onclick="rateFlashcard('${card.id}', 3)">Tive dificuldade (3 dias)</button>
+          </div>
+          <button class="btn btn-success btn-block mt-2" onclick="rateFlashcard('${card.id}', 7)">Lembrei bem (7 dias)</button>
+        </div>
+      `;
+    }
+
+    function rateFlashcard(fcId, days) {
+      STATE.flashcardProgress[fcId] = {
+        intervalDays: days,
+        nextReview: Date.now() + days * 24 * 60 * 60 * 1000
+      };
+      fcFlipped = false;
+      fcIndex++;
+      saveState();
+      render();
+    }
+
+    function renderReviewQuestionList(el, ids, emptyMsg) {
+      const qs = DB.questoes.filter(q => ids.includes(q.id));
+      if (!qs.length) {
+        el.innerHTML = `<div class="card"><p class="muted">${emptyMsg}</p></div>`;
+        return;
+      }
+      el.innerHTML = qs.map(q => `
+        <div class="card">
+          <div class="flex-between mb-2">
+            <span class="badge badge-accent">${q.id} • Assunto ${q.assunto}</span>
+            <button class="btn btn-sm btn-primary" onclick="jumpToSpecificQuestion('${q.unidade}', '${q.assunto}', '${q.id}')">Refazer Questão</button>
+          </div>
+          <p style="font-weight:600; margin-bottom:10px;">${q.enunciado}</p>
+          <div class="alt-exp-item">
+            <strong>Gabarito (${q.correta}):</strong> ${q.alternativas[q.correta]}<br/>
+            <span class="muted">${q.justificativa} (${q.referencia}, ${q.pagina})</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function jumpToSpecificQuestion(unitId, subId, qId) {
+      STATE.selectedUnit = unitId;
+      STATE.selectedSubject = subId;
+      STATE.studyTab = "questoes";
+      const list = DB.questoes.filter(q => q.assunto === subId);
+      const idx = list.findIndex(q => q.id === qId);
+      currentQIndex = idx >= 0 ? idx : 0;
+      // Limpa resposta anterior para permitir refazer
+      delete STATE.answers[qId];
+      pendingChoice = null;
+      saveState();
+      navigateTo("estudar");
+    }
+
+    // =========================================================================
+    // 11. TELA 6: DESEMPENHO (INDICADORES E GRÁFICOS REAIS)
+    // =========================================================================
+    function renderDesempenho(container) {
+      const m = getMetrics();
+      const subjectsList = Object.values(m.bySubject);
+      const mastered = subjectsList.filter(s => s.answered >= 2 && s.acc >= 75);
+      const needsWork = subjectsList.filter(s => s.answered > 0 && s.acc < 75);
+
+      container.innerHTML = `
+        <div class="card">
+          <h2 class="card-title mb-2">Painel Analítico de Aprendizagem</h2>
+          <p class="muted">Indicadores calculados exclusivamente a partir das suas respostas e simulados reais.</p>
+
+          <div class="grid-4 mt-3">
+            <div class="kpi-box">
+              <div class="kpi-label">Total Respondidas</div>
+              <div class="kpi-value">${m.answeredCount}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Taxa Geral de Acerto</div>
+              <div class="kpi-value">${m.accuracy}%</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Tempo Acumulado</div>
+              <div class="kpi-value">${formatTime(STATE.studyTimeSec)}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Assuntos Dominados (≥75%)</div>
+              <div class="kpi-value">${mastered.length}/${subjectsList.length}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-2">Desempenho por Unidade</h3>
+          ${DB.unidades.map(u => {
+            const uQs = DB.questoes.filter(q => q.unidade === u.id);
+            const uAns = uQs.filter(q => STATE.answers[q.id]);
+            const uOk = uAns.filter(q => STATE.answers[q.id].correct);
+            const pct = uAns.length ? Math.round((uOk.length / uAns.length) * 100) : 0;
+            return `
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>${u.titulo}</span>
+                  <span>${uAns.length ? `${pct}% (${uOk.length}/${uAns.length})` : "Sem respostas"}</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-2">Desempenho Detalhado por Assunto</h3>
+          ${subjectsList.map(s => {
+            const pct = s.acc !== null ? s.acc : 0;
+            return `
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>${s.titulo}</span>
+                  <span>${s.acc !== null ? `${s.acc}% (${s.correct}/${s.answered})` : `0/${s.total} resp.`}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%; background:${s.acc === null ? 'var(--border-color)' : (pct >= 75 ? 'var(--success)' : 'var(--warning)')}"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title mb-2">✅ Assuntos Dominados (≥ 75%)</h3>
+            ${mastered.length === 0 ? `<p class="muted">Responda pelo menos 2 questões por assunto com ≥75% de acerto.</p>` :
+              mastered.map(s => `<div class="alt-exp-item"><strong>${s.titulo}</strong> — ${s.acc}%</div>`).join("")}
+          </div>
+          <div class="card">
+            <h3 class="card-title mb-2">⚠️ Precisam de Reforço (< 75%)</h3>
+            ${needsWork.length === 0 ? `<p class="muted">Nenhum assunto abaixo de 75% registrado no momento.</p>` :
+              needsWork.map(s => `<div class="alt-exp-item"><strong>${s.titulo}</strong> — ${s.acc}%</div>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. TELA 7: CONFIGURAÇÕES, BACKUP JSON E TRANSFERÊNCIA ENTRE APARELHOS
+    // =========================================================================
+    function renderConfig(container) {
+      const transferCode = btoa(unescape(encodeURIComponent(JSON.stringify(STATE))));
+
+      container.innerHTML = `
+        <div class="card">
+          <h2 class="card-title mb-2">Preferências de Estudo</h2>
+          <div class="grid-2 mt-2">
+            <div>
+              <label for="cfgGoal">Meta Diária (questões/dia)</label>
+              <input type="number" id="cfgGoal" min="1" max="200" value="${STATE.settings.dailyGoal}" onchange="updateSetting('dailyGoal', parseInt(this.value,10)||15)" />
+            </div>
+            <div>
+              <label for="cfgSimMin">Duração Padrão dos Simulados (minutos)</label>
+              <input type="number" id="cfgSimMin" min="1" max="180" value="${STATE.settings.simuladoMinutes}" onchange="updateSetting('simuladoMinutes', parseInt(this.value,10)||30)" />
+            </div>
+            <div>
+              <label for="cfgFeedback">Modo de Correção nas Questões</label>
+              <select id="cfgFeedback" onchange="updateSetting('immediateFeedback', this.value === 'true')">
+                <option value="true" ${STATE.settings.immediateFeedback ? "selected" : ""}>Feedback Imediato (após confirmar)</option>
+                <option value="false" ${!STATE.settings.immediateFeedback ? "selected" : ""}>Somente ao Final do Bloco</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfgTheme">Tema Visual</label>
+              <select id="cfgTheme" onchange="updateSetting('theme', this.value); applyTheme();">
+                <option value="auto" ${STATE.settings.theme === "auto" ? "selected" : ""}>Automático (Sistema)</option>
+                <option value="light" ${STATE.settings.theme === "light" ? "selected" : ""}>Claro</option>
+                <option value="dark" ${STATE.settings.theme === "dark" ? "selected" : ""}>Escuro</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfgSounds">Efeitos Sonoros</label>
+              <select id="cfgSounds" onchange="updateSetting('sounds', this.value === 'true')">
+                <option value="true" ${STATE.settings.sounds ? "selected" : ""}>Ativados</option>
+                <option value="false" ${!STATE.settings.sounds ? "selected" : ""}>Desativados</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-2">Backup e Transferência entre Celular e Computador</h3>
+          <p class="muted mb-2">
+            Como os dados ficam salvos localmente no navegador de cada dispositivo (sem nuvem externa), utilize a exportação JSON ou o código de transferência abaixo para migrar seu progresso entre aparelhos.
+          </p>
+
+          <div class="flex-gap mt-2">
+            <button class="btn btn-primary" onclick="exportBackupJSON()">⬇️ Exportar Backup (.json)</button>
+            <label class="btn" style="margin:0; cursor:pointer;">
+              ⬆️ Importar Backup (.json)
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
+
+          <div class="mt-3">
+            <label for="transferBox">Código Rápido de Transferência (Copiar / Colar)</label>
+            <textarea id="transferBox" readonly>${transferCode}</textarea>
+            <div class="flex-gap mt-2">
+              <button class="btn btn-sm" onclick="copyTransferCode()">📋 Copiar Código</button>
+              <button class="btn btn-sm" onclick="promptImportCode()">📥 Colar Código de Outro Aparelho</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-2" style="color:var(--danger);">Zona de Restauração</h3>
+          <p class="muted mb-2">Apaga todo o histórico de respostas, simulados, favoritos e anotações deste navegador.</p>
+          <button class="btn btn-danger" onclick="resetAllData()">🗑️ Restaurar Dados de Fábrica</button>
+        </div>
+      `;
+    }
+
+    function updateSetting(key, val) {
+      STATE.settings[key] = val;
+      saveState();
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        app: "StudyLab",
+        version: "1.0",
+        exportedAt: new Date().toISOString(),
+        data: STATE
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `studylab_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = parsed.data || parsed;
+          if (!incoming || typeof incoming !== "object" || !incoming.answers) {
+            alert("Arquivo JSON inválido ou incompatível com o StudyLab.");
+            return;
+          }
+          if (confirm("Deseja sobrescrever seu progresso atual pelos dados deste backup?")) {
+            STATE = { ...structuredClone(DEFAULT_STATE), ...incoming };
+            saveState();
+            applyTheme();
+            render();
+            alert("Backup importado com sucesso!");
+          }
+        } catch (err) {
+          alert("Erro ao ler o arquivo JSON: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyTransferCode() {
+      const box = document.getElementById("transferBox");
+      box.select();
+      navigator.clipboard?.writeText(box.value);
+      alert("Código de transferência copiado! Cole-o no outro dispositivo.");
+    }
+
+    function promptImportCode() {
+      const code = prompt("Cole aqui o código de transferência gerado no outro dispositivo:");
+      if (!code) return;
+      try {
+        const decoded = decodeURIComponent(escape(atob(code.trim())));
+        const incoming = JSON.parse(decoded);
+        if (!incoming || typeof incoming !== "object" || !incoming.answers) {
+          alert("Código inválido.");
+          return;
+        }
+        if (confirm("Confirmar importação e substituição dos dados atuais?")) {
+          STATE = { ...structuredClone(DEFAULT_STATE), ...incoming };
+          saveState();
+          applyTheme();
+          render();
+          alert("Dados sincronizados com sucesso!");
+        }
+      } catch (e) {
+        alert("Não foi possível decodificar o código informado.");
+      }
+    }
+
+    function resetAllData() {
+      if (confirm("Tem certeza absoluta? Todo o seu progresso, simulados e anotações serão apagados.")) {
+        STATE = structuredClone(DEFAULT_STATE);
+        saveState();
+        applyTheme();
+        render();
+      }
+    }
+
+    // =========================================================================
+    // 13. RENDERIZAÇÃO PRINCIPAL
+    // =========================================================================
+    function render() {
+      updateNavUI();
+      const container = document.getElementById("appContainer");
+      if (STATE.view === "inicio") renderInicio(container);
+      else if (STATE.view === "estudar") renderEstudar(container);
+      else if (STATE.view === "simulado") renderSimulado(container);
+      else if (STATE.view === "revisao") renderRevisao(container);
+      else if (STATE.view === "desempenho") renderDesempenho(container);
+      else if (STATE.view === "config") renderConfig(container);
+    }
+
+    render();
+  </script>
+</body>
+</html>
